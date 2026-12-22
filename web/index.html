@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shorts 觀看分析工作台</title>
+  <style>
+    :root{color-scheme:light;--ink:#17212b;--muted:#66727e;--paper:#f5f7f8;--panel:#fff;--line:#dce3e7;--teal:#0e766e;--teal-dark:#095c56;--gold:#d88b24;--red:#a84535;--shadow:0 10px 30px #2337430d}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Segoe UI","Noto Sans TC",sans-serif}
+    .shell{max-width:1140px;margin:auto;padding:34px 22px 64px}.hero{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:24px}.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--teal);font-weight:750;text-transform:uppercase}.hero h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:8px 0}.hero p{max-width:690px;color:var(--muted);margin:0}.stamp{white-space:nowrap;border:1px solid var(--line);padding:8px 12px;border-radius:99px;color:#47545e;background:#fff;font-size:13px}
+    .layout{display:grid;grid-template-columns:minmax(300px,390px) 1fr;gap:20px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.form-panel{padding:22px;position:sticky;top:16px}.panel h2{font-size:18px;margin:0 0 16px}.field{display:grid;gap:6px;margin:14px 0}.field label{font-weight:650;font-size:14px}.field small,.hint{font-size:12px;color:var(--muted)}input,textarea,select{width:100%;border:1px solid #cdd7dc;border-radius:9px;padding:10px 11px;background:#fff;color:var(--ink);font:inherit}textarea{resize:vertical;min-height:80px}input:focus,textarea:focus,select:focus{outline:3px solid #0e766e22;border-color:var(--teal)}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.check{display:flex;gap:9px;align-items:flex-start;margin:15px 0;color:#43515b;font-size:13px}.check input{width:auto;margin-top:4px}.button{border:0;background:var(--teal);color:white;border-radius:10px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;width:100%}.button:hover{background:var(--teal-dark)}.button:disabled{opacity:.6;cursor:wait}.form-note{margin:12px 0 0;color:var(--muted);font-size:12px}
+    .results{display:grid;gap:16px}.empty{padding:32px;color:var(--muted);text-align:center}.hidden{display:none!important}.result-panel{padding:20px}.result-head{display:flex;justify-content:space-between;gap:16px;align-items:start}.result-head h2{margin:0}.pill{font-size:12px;border-radius:99px;padding:4px 10px;background:#e5f4f1;color:var(--teal-dark);white-space:nowrap}.pill.warn{background:#fff1df;color:#895514}.copy{color:var(--muted);font-size:14px;margin:10px 0 0}.kv{display:grid;grid-template-columns:140px 1fr;gap:7px 14px;font-size:14px;margin-top:16px}.kv strong{color:#56636d}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}.chip{background:#edf1f3;border-radius:99px;padding:3px 9px;font-size:12px}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.scenario{border:1px solid var(--line);border-radius:12px;padding:14px}.scenario h3{font-size:15px;margin:0 0 4px}.scenario .title{font-weight:650;margin:7px 0}.scenario p{margin:5px 0;color:#53616a;font-size:13px}.forecast{background:#f4f8f7;border-radius:9px;padding:9px 10px;margin-top:10px;font-size:13px}.forecast b{color:var(--teal-dark)}.delta{font-size:12px;color:#596771;margin-top:5px}.recommend{border-left:3px solid var(--gold);padding:8px 10px;background:#fffaf1;margin-top:9px;font-size:13px}.market{margin-top:8px;font-size:12px;color:var(--muted)}.note{border-radius:10px;padding:12px 14px;background:#fff5e9;color:#6f4c1c;font-size:13px}.error{border-radius:10px;padding:12px;background:#fff0ee;color:var(--red)}.busy{color:var(--teal);font-size:13px;margin-top:10px}.footer{font-size:12px;color:var(--muted);margin-top:20px}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.form-panel{position:static}.hero{display:block}.stamp{display:inline-block;margin-top:16px}}@media(max-width:580px){.shell{padding:22px 12px 44px}.cards{grid-template-columns:1fr}.two{grid-template-columns:1fr}.kv{grid-template-columns:1fr;gap:2px}.kv strong{margin-top:7px}}
+  </style>
+<link rel=stylesheet href=/assets/site.css></head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div><div class="eyebrow">Creator research prototype</div><h1>Shorts 觀看分析工作台</h1><p>輸入影片想法，檢視主題判斷、標題與 Hashtag 方案，以及原模型和整合模型的預測區間。</p></div>
+      <div class="stamp">本機研究版 · 27 筆歷史樣本</div>
+    </header>
+    <div class="layout">
+      <section class="panel form-panel">
+        <h2>影片資料</h2>
+        <form id="analysis-form">
+          <div class="field"><label for="database">預測資料庫</label><select id="database" name="database"><option value="default">公開示範資料（合成）</option><option value="new">新增創作者資料庫（上傳 CSV）</option></select><small>公開示範資料為合成樣本，不代表真實頻道。公開模式不儲存上傳 CSV 或分析標題。</small></div>
+          <div id="database-upload" class="hidden">
+            <div class="field"><label for="database-name">資料庫名稱</label><input id="database-name" name="database_name" placeholder="例如：我的 Shorts 頻道"></div>
+            <div class="field"><label for="database-file">歷史影片 CSV</label><input id="database-file" name="database_file" type="file" accept=".csv,text/csv"><small>至少 10 部，建議 30 部以上。必填欄位：title、upload_date、duration_sec、views_7d、views_30d。</small><a href="/api/template.csv" download="creator_database_template.csv">下載 CSV 欄位範本</a></div>
+            <div class="note">views_7d 和 views_30d 請填影片發布後第 7 日及第 30 日的觀看數。topic_category 可選填；hashtags 可選填，標題內的 # 也會自動讀取。上傳檔會另存為獨立創作者資料庫，不會覆蓋預設資料。</div>
+          </div>
+          <div class="field"><label for="title">影片標題</label><input id="title" name="title" required placeholder="例如：這是真的嗎主播！？"></div>
+          <div class="field"><label for="description">影片內容簡述／想表達的重點</label><textarea id="description" name="description" placeholder="幫助系統理解影片內容，避免只靠標題猜測"></textarea></div>
+          <div class="field"><label for="hashtags">目前 Hashtag</label><input id="hashtags" name="hashtags" placeholder="例子：#你喜歡的主播 #圈內的專有名詞"></div>
+          <div class="two"><div class="field"><label for="duration">影片長度（秒）</label><input id="duration" name="duration_sec" type="number" min="1" max="180" value="30" required></div><div class="field"><label for="date">預計發布日期</label><input id="date" name="upload_date" type="date" required></div></div>
+          <div class="field"><label for="confirmed-topic">你想比較的主題（可留空）</label><input id="confirmed-topic" name="confirmed_topic" placeholder="留空會沿用 AI／本機判斷"></div>
+          <label class="check"><input type="checkbox" name="with_market"><span>另外搜尋 YouTube 市場資料<br><small>會使用 YouTube Data API 額度；不勾選時仍會完成本地模型分析。</small></span></label>
+          <button class="button" id="submit" type="submit">分析並比較方案</button><div id="busy" class="busy hidden">正在分析資料並計算模型區間…</div>
+          <p class="form-note">資料會送到本機 Python 服務。若設定 OpenAI 金鑰，主題分析會呼叫 OpenAI；否則使用本機規則草稿。</p>
+        </form>
+      </section>
+      <section class="results" id="results"><div class="panel empty" id="empty">分析結果會顯示在這裡。可先輸入一個標題和內容簡述測試。</div><div id="error" class="error hidden"></div><div id="content" class="hidden"></div></section>
+    </div>
+    <footer class="footer">預測區間是 LOOCV 殘差 Q40–Q60 探索性估計，不是正式信賴區間。模型方案差異不是修改標題或 Hashtag 的因果效果。</footer>
+  </main>
+<script>
+const form=document.querySelector('#analysis-form'), submit=document.querySelector('#submit'), busy=document.querySelector('#busy'), empty=document.querySelector('#empty'), content=document.querySelector('#content'), errorBox=document.querySelector('#error'), databaseSelect=document.querySelector('#database'), databaseUpload=document.querySelector('#database-upload');
+function updateDatabaseFields(){databaseUpload.classList.toggle('hidden',databaseSelect.value!=='new')}
+databaseSelect.addEventListener('change',updateDatabaseFields);
+fetch('/api/databases').then(response=>response.json()).then(items=>{if(items.length){const group=document.createElement('optgroup');group.label='已加入的創作者資料庫';for(const item of items){const option=document.createElement('option');option.value='saved:'+item.id;option.textContent=item.name+' · '+item.updated_at;group.appendChild(option)}databaseSelect.appendChild(group)}}).catch(()=>{});
+const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const fmt=n=>typeof n==='number'&&Number.isFinite(n)?Math.round(n).toLocaleString('zh-TW'):'—';
+function range(obj,target){const x=obj?.predictions?.['Integrated Model 4']?.[target];return x?`${fmt(x.q40_views)} – ${fmt(x.q60_views)}`:'無法估計'}
+function qualityRange(obj,target,marketError){const x=obj?.predictions?.['Integrated Model 6']?.[target];if(x&&x.q40_views!==undefined)return `${fmt(x.q40_views)} – ${fmt(x.q60_views)}`;if(marketError)return 'YouTube 市場搜尋未完成；請確認 G03/.env 中的 YOUTUBE_API_KEY';if(x?.status==='unavailable_no_matching_api_tag_quality')return '目前沒有匹配的 Hashtag API 品質資料';if(x?.status==='unavailable_insufficient_training_api_quality')return '此資料庫尚無足夠 API 品質訓練資料';return '無法估計'}
+function hasCompleteDelta(delta){return ['log_views_7d','log_views_30d'].every(target=>Number.isFinite(delta?.[target]?.q40_views)&&Number.isFinite(delta?.[target]?.q60_views))}
+function render(data){const a=data.analysis;let html=`<section class="panel result-panel"><div class="result-head"><div><h2>主題分析</h2><div class="copy">${esc(a.rationale)}</div></div><span class="pill ${a.analysis_method==='local_rule_fallback'?'warn':''}">${a.analysis_method==='local_rule_fallback'?'本機規則草稿':'AI 分析'}</span></div><div class="kv"><strong>主要主題</strong><span>${esc(a.main_topic)}</span><strong>模型主題類別</strong><span>${esc(a.main_category)}</span><strong>信心程度</strong><span>${Math.round((a.confidence||0)*100)}%</span><strong>可見線索</strong><span>${esc((a.topic_evidence||[]).join('、')||'未提供直接線索')}</span><strong>搜尋關鍵字</strong><span>${esc((a.search_keywords||[]).join('、'))}</span></div>${data.analysis_error?`<p class="copy">OpenAI 未使用：${esc(data.analysis_error)}</p>`:''}</section>`;
+html+=`<section class="panel result-panel"><div class="result-head"><h2>標題與 Hashtag 方案</h2><span class="pill">模型 4 · 主題＋Hashtag 數量</span></div><p class="copy">區間為 7 日／30 日觀看估計，並保留原始方案作比較。</p><div class="cards" style="margin-top:14px">`;
+for(const row of data.suggestion_comparisons){const pred=row.integrated_predictions;const delta=row.model4_change_vs_original;html+=`<article class="scenario"><h3>${esc(row.option)}</h3><div class="title">${esc(row.title)}</div><div class="chips">${(row.hashtags||[]).map(tag=>`<span class="chip">#${esc(tag)}</span>`).join('')||'<span class="chip">未輸入 Hashtag</span>'}</div><p>${esc(row.reason)}</p><p><b>保留原意：</b>${esc(row.preserved_meaning)}</p><div class="forecast"><b>7 日 Q40–Q60</b> ${range(pred,'log_views_7d')}<br><b>30 日 Q40–Q60</b> ${range(pred,'log_views_30d')}</div>${delta?`<div class="delta">相對原始方案區間差：7 日 Q40 ${delta.log_views_7d.q40_views>=0?'+':''}${fmt(delta.log_views_7d.q40_views)} / Q60 ${delta.log_views_7d.q60_views>=0?'+':''}${fmt(delta.log_views_7d.q60_views)}；30 日 Q40 ${delta.log_views_30d.q40_views>=0?'+':''}${fmt(delta.log_views_30d.q40_views)} / Q60 ${delta.log_views_30d.q60_views>=0?'+':''}${fmt(delta.log_views_30d.q60_views)}</div>`:''}<div class="recommend">${esc(row.backend_recommendation)}</div>${row.market_sample_summary?.length?`<div class="market">${row.market_sample_summary.map(m=>`#${esc(m.hashtag)}：樣本 ${fmt(m.shorts_sample_count)} 部，觀看中位數 ${fmt(m.sample_median_views)}（n=${fmt(m.sample_view_count)}）`).join('<br>')}</div>`:''}</article>`}
+html+=`</div></section><section class="panel result-panel"><h2>模型與研究限制</h2><div class="note">${esc(data.model_note)} ${esc(data.analysis?.main_category==='其他'?'未知主題使用已知類別預測平均作簡易估計。':'')} 標題文字本身尚未進入觀看預測模型；只改標題文字不會改變模型輸出。</div><p class="copy">模型比較樣本：${fmt(data.integrated_model4_cv?.['7 日']?.n_samples)} 部。原始 Model 1～4 也會列在匯出的分析結果中。</p>${data.market_error?`<p class="copy">市場搜尋未完成：${esc(data.market_error)}</p>`:''}<p class="copy">結果檔：${esc(data.saved_result)}</p></section>`;
+content.innerHTML=html;content.classList.remove('hidden');empty.classList.add('hidden');errorBox.classList.add('hidden')}
+function renderUpdated(data){
+  const a=data.analysis,rows=data.suggestion_comparisons||[];
+  const titles=rows.filter(row=>row.plan_type==='title');
+  const tags=rows.filter(row=>row.plan_type==='hashtag');
+  const original=rows.find(row=>row.plan_type==='original');
+  let html='<section class="panel result-panel"><div class="result-head"><div><h2>主題分析</h2><div class="copy">'+esc(a.rationale)+'</div></div><span class="pill '+(a.analysis_method==='local_rule_fallback'?'warn':'')+'">'+(a.analysis_method==='local_rule_fallback'?'本機規則草稿':'AI 分析')+'</span></div>';
+  html+='<div class="kv"><strong>主要主題</strong><span>'+esc(a.main_topic)+'</span><strong>模型主題類別</strong><span>'+esc(a.main_category)+'</span><strong>信心程度</strong><span>'+Math.round((a.confidence||0)*100)+'%</span><strong>可見線索</strong><span>'+esc((a.topic_evidence||[]).join('、')||'未提供直接線索')+'</span><strong>搜尋關鍵字</strong><span>'+esc((a.search_keywords||[]).join('、'))+'</span></div>';
+  if(data.analysis_error) html+='<p class="copy">OpenAI 未使用：'+esc(data.analysis_error)+'</p>';
+  html+='</section>';
+  if(original){
+    html+='<section class="panel result-panel"><div class="result-head"><h2>原始方案預測基準</h2><span class="pill">Model 4 + Model 6</span></div><div class="forecast"><b>Model 4 數量 · 7 日</b> '+range(original.integrated_predictions,'log_views_7d')+'<br><b>Model 4 數量 · 30 日</b> '+range(original.integrated_predictions,'log_views_30d')+'<br><b>Model 6 品質效用 · 7 日</b> '+qualityRange(original.integrated_predictions,'log_views_7d',data.market_error)+'<br><b>Model 6 品質效用 · 30 日</b> '+qualityRange(original.integrated_predictions,'log_views_30d',data.market_error)+'</div><div class="chips">';
+    html+=(original.hashtags||[]).map(tag=>'<span class="chip">#'+esc(tag)+'</span>').join('')||'<span class="chip">未輸入 Hashtag</span>';
+    html+='</div></section>';
+  }
+  html+='<section class="panel result-panel"><div class="result-head"><h2>標題寫法選擇</h2><span class="pill">三種表達方式</span></div><p class="copy">以下沿用判斷出的主題與原始 Hashtag，協助你選擇措辭，並保留原意。</p><div class="title-model-note">目前模型沒有使用標題文字作為特徵，因此無法為不同標題寫法分別計算預測區間。只改標題文字時，請參考上方原始方案區間；不要把它解讀成標題寫法的效果。</div><div class="cards" style="margin-top:14px">';
+  for(const row of titles){
+    html+='<article class="scenario"><h3>'+esc(row.option)+'</h3><div class="title">'+esc(row.title)+'</div><p>'+esc(row.reason)+'</p><p><b>保留原意：</b>'+esc(row.preserved_meaning)+'</p><p><b>表達調整：</b>'+esc(row.changed_expression)+'</p></article>';
+  }
+  html+='</div></section><section class="panel result-panel"><div class="result-head"><h2>Hashtag 方案與模型比較</h2><span class="pill">Model 4 數量 · Model 6 API 效用</span></div><p class="copy">Model 4 看標籤數量；Model 6 用 API 樣本觀看表現、標題精確標籤命中率及樣本量估算品質效用。</p><div class="title-model-note">單一標籤 q = 0.55 × 對 100 萬參考值正規化的 log(1+觀看中位數) + 0.25 × 標題精確標籤命中率 + 0.20 × min(有效觀看樣本數/10, 1)。組合效用 U = min(1, Σq/8)，增加有效標籤只會加分或在上限持平；Model 6 的 U 係數限制為非負。此 API 代理分數仍需更多創作者歷史資料驗證。</div><div class="cards" style="margin-top:14px">';
+  for(const row of tags){
+    const pred=row.integrated_predictions,delta=row.model4_change_vs_original,qdelta=row.model6_quality_change_vs_original;
+    html+='<p><b>Original Hashtags:</b> '+esc((data.input.hashtags||[]).map(tag=>'#'+tag).join(' ')||'none')+'</p><p><b>AI suggested additions:</b> '+esc((row.added_hashtags||[]).map(tag=>'#'+tag).join(' ')||'none')+'</p>';
+    html+='<article class="scenario"><h3>'+esc(row.option)+'</h3><div class="chips">';
+    html+=(row.hashtags||[]).map(tag=>'<span class="chip">#'+esc(tag)+'</span>').join('')||'<span class="chip">未輸入 Hashtag</span>';
+    html+='</div><p>'+esc(row.reason)+'</p><div class="forecast"><b>Model 4 數量 · 7 日</b> '+range(pred,'log_views_7d')+'<br><b>Model 4 數量 · 30 日</b> '+range(pred,'log_views_30d')+'<br><b>Model 6 品質效用 · 7 日</b> '+qualityRange(pred,'log_views_7d',data.market_error)+'<br><b>Model 6 品質效用 · 30 日</b> '+qualityRange(pred,'log_views_30d',data.market_error)+'</div>';
+    if(hasCompleteDelta(qdelta)) html+='<div class="delta">Model 6 相對原始方案：7 日 Q40 '+(qdelta.log_views_7d.q40_views>=0?'+':'')+fmt(qdelta.log_views_7d.q40_views)+' / Q60 '+(qdelta.log_views_7d.q60_views>=0?'+':'')+fmt(qdelta.log_views_7d.q60_views)+'；30 日 Q40 '+(qdelta.log_views_30d.q40_views>=0?'+':'')+fmt(qdelta.log_views_30d.q40_views)+' / Q60 '+(qdelta.log_views_30d.q60_views>=0?'+':'')+fmt(qdelta.log_views_30d.q60_views)+'</div>';
+    if(hasCompleteDelta(delta)) html+='<div class="delta">與原始方案差：7 日 Q40 '+(delta.log_views_7d.q40_views>=0?'+':'')+fmt(delta.log_views_7d.q40_views)+' / Q60 '+(delta.log_views_7d.q60_views>=0?'+':'')+fmt(delta.log_views_7d.q60_views)+'；30 日 Q40 '+(delta.log_views_30d.q40_views>=0?'+':'')+fmt(delta.log_views_30d.q40_views)+' / Q60 '+(delta.log_views_30d.q60_views>=0?'+':'')+fmt(delta.log_views_30d.q60_views)+'</div>';
+    html+='<div class="recommend">'+esc(row.backend_recommendation)+'</div>';
+    if(row.market_sample_summary?.length) html+='<div class="market">'+row.market_sample_summary.map(m=>'#'+esc(m.hashtag)+'：樣本 '+fmt(m.shorts_sample_count)+' 部，觀看中位數 '+fmt(m.sample_median_views)+'（n='+fmt(m.sample_view_count)+'）').join('<br>')+'</div>';
+    html+='</article>';
+  }
+  html+='</div></section><section class="panel result-panel"><h2>模型與研究限制</h2><div class="note">'+esc(data.model_note)+' '+(a.main_category==='其他'?'未知主題使用已知類別預測平均作簡易估計。':'')+' 標題文字本身尚未進入觀看預測模型；只改標題文字不會改變模型輸出。</div><p class="copy">目前使用資料庫：'+esc(data.database?.label||'預設頻道資料庫')+'（'+fmt(data.database?.n_samples)+' 部影片）。模型比較樣本：'+fmt(data.integrated_model4_cv?.['7 日']?.n_samples)+' 部。</p>';
+  if(data.market_error) html+='<p class="copy">市場搜尋未完成：'+esc(data.market_error)+'</p>';
+  html+='<p class="copy">結果檔：'+esc(data.saved_result)+'</p></section>';
+  content.innerHTML=html;content.classList.remove('hidden');empty.classList.add('hidden');errorBox.classList.add('hidden');
+}
+form.addEventListener('submit',async event=>{event.preventDefault();submit.disabled=true;busy.classList.remove('hidden');errorBox.classList.add('hidden');content.classList.add('hidden');const fd=new FormData(form);const choice=databaseSelect.value;const payload={title:fd.get('title'),description:fd.get('description'),hashtags:fd.get('hashtags'),duration_sec:fd.get('duration_sec'),upload_date:fd.get('upload_date'),confirmed_topic:fd.get('confirmed_topic'),with_market:fd.has('with_market'),database_mode:choice==='default'?'default':'creator'};try{if(choice==='new'){const file=document.querySelector('#database-file').files[0];if(!file)throw new Error('請先選擇創作者歷史資料 CSV。');payload.creator_database_name=fd.get('database_name');payload.creator_database_csv=await file.text()}else if(choice.startsWith('saved:')){payload.creator_database_id=choice.slice(6)}const response=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await response.json();if(!response.ok)throw new Error(data.error||'分析失敗');renderUpdated(data);if(choice==='new'&&data.database.file){const list=await fetch('/api/databases').then(response=>response.json());const added=list.find(item=>item.id===data.database.file);if(added&&!Array.from(databaseSelect.options).some(option=>option.value==='saved:'+added.id)){const option=document.createElement('option');option.value='saved:'+added.id;option.textContent=added.name+' · '+added.updated_at;databaseSelect.appendChild(option)}databaseSelect.value='saved:'+data.database.file;updateDatabaseFields()}}catch(err){errorBox.textContent=err.message;errorBox.classList.remove('hidden');empty.classList.add('hidden')}finally{submit.disabled=false;busy.classList.add('hidden')}});
+const now=new Date();const taipeiDate=new Date(now.toLocaleString('en-US',{timeZone:'Asia/Taipei'}));const dateValue=new Date(taipeiDate.getTime()-taipeiDate.getTimezoneOffset()*60000).toISOString().slice(0,10);document.querySelector('#date').value=dateValue;
+</script>
+</body>
+</html>

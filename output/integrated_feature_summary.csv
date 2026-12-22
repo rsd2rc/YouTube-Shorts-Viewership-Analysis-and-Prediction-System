@@ -1,0 +1,8 @@
+﻿feature,n,missing,mean,median,min,max
+duration_sec,27,0,38.925925925925924,38.0,18.0,60.0
+upload_weekday,27,0,2.962962962962963,3.0,0.0,6.0
+hashtag_count,27,0,2.0,2.0,2.0,2.0
+hashtag_utility_score,27,0,0.18019798516418856,0.17853291424741696,0.1724060158259312,0.18673696714918778
+hashtag_quality_match_count,27,0,2.0,2.0,2.0,2.0
+market_search_estimate,27,0,8722.222222222223,8500.0,8000.0,9500.0
+market_median_views,27,0,8400.0,8000.0,7100.0,9800.0

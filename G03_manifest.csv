@@ -1,0 +1,60 @@
+﻿filename,purpose,version,public_or_restricted,relative_path_or_stable_link
+G03/index.htm,專題介紹簡報流程圖系統操作報告與影片分頁,draft-2026-12-22,Public,index.htm
+G03/assets/site.css,首頁本地樣式與流程圖版面,draft-2026-12-22,Public,assets/site.css
+G03/assets/site.js,首頁分頁互動腳本,draft-2026-12-21,Public,assets/site.js
+G03/assets/diagrams/從資料整理到新影片預測的完整流程圖.png,學生與 AI 協作製作的資料整理及預測流程圖,student-ai-collaboration-2026-12-22,Public,assets/diagrams/從資料整理到新影片預測的完整流程圖.png
+G03/assets/diagrams/模型滾動修正與持續學習流程圖.png,學生與 AI 協作製作的模型滾動修正流程圖,student-ai-collaboration-2026-12-22,Public,assets/diagrams/模型滾動修正與持續學習流程圖.png
+G03/assets/charts.css,評估圖表響應式樣式,draft-2026-12-21,Public,assets/charts.css
+G03/assets/charts/model_7d_mae.png,Model 1 至 6 的 7 日 MAE ggplot2 圖,formal_report_metrics,Public,assets/charts/model_7d_mae.png
+G03/assets/charts/model_30d_mae.png,Model 1 至 6 的 30 日 MAE ggplot2 圖,formal_report_metrics,Public,assets/charts/model_30d_mae.png
+G03/assets/charts/model_7d_rmse.png,Model 1 至 6 的 7 日 RMSE ggplot2 圖,formal_report_metrics,Public,assets/charts/model_7d_rmse.png
+G03/assets/charts/model_30d_rmse.png,Model 1 至 6 的 30 日 RMSE ggplot2 圖,formal_report_metrics,Public,assets/charts/model_30d_rmse.png
+G03/output/figures/model_7d_mae.pdf,Model 1 至 6 的 7 日 MAE 圖表 PDF,formal_report_metrics,Public,output/figures/model_7d_mae.pdf
+G03/output/figures/model_30d_mae.pdf,Model 1 至 6 的 30 日 MAE 圖表 PDF,formal_report_metrics,Public,output/figures/model_30d_mae.pdf
+G03/output/figures/model_7d_rmse.pdf,Model 1 至 6 的 7 日 RMSE 圖表 PDF,formal_report_metrics,Public,output/figures/model_7d_rmse.pdf
+G03/output/figures/model_30d_rmse.pdf,Model 1 至 6 的 30 日 RMSE 圖表 PDF,formal_report_metrics,Public,output/figures/model_30d_rmse.pdf
+G03/analysis/model_comparison_metrics.csv,圖表使用的正式彙總誤差指標,draft-2026-12-21,Public,analysis/model_comparison_metrics.csv
+G03/analysis/ggplot_model_comparison.R,使用 ggplot2 重建四張評估圖的 R 程式,draft-2026-12-21,Public,analysis/ggplot_model_comparison.R
+G03/web/index.html,Shorts 分析輸入與結果介面,draft-2026-12-21,Public,web/index.html
+G03/web_app.py,網站 API 與公開模式後端及提案文件路由,draft-2026-12-22,Public,web_app.py
+G03/tests/test_phase_7_8.py,整合模型測試及提案文件路由回歸測試,draft-2026-12-22,Public,tests/test_phase_7_8.py
+G03/report/G03_Report.md,專案最終定案報告（Markdown）,final-2026-12-21,Public,report/G03_Report.md
+G03/report/G03_Report.docx,公開版 Word 報告（已移除學號）,final-2026-12-22,Public,report/G03_Report.docx
+G03/report/G03_Report.pdf,公開版 PDF 報告（已移除學號）,final-2026-12-22,Public,report/G03_Report.pdf
+G03/report/G03_Report_Submission.docx,原始教師提交版報告（含學號；不公開）,teacher-submission,Restricted,not-in-public-repository
+G03/report/G03_Report_Submission.pdf,原始教師提交版報告（含學號；不公開）,teacher-submission,Restricted,not-in-public-repository
+G03/docs/Proposal.md,依學生提供架構及目前系統內容修訂的提案書草案,draft-2026-12-22,Public,docs/Proposal.md
+G03/docs/Proposal.docx,提案書 Word 檔（待學生確認及教師核准）,draft-2026-12-22,Public,docs/Proposal.docx
+G03/docs/Proposal.pdf,提案書 PDF 檔（待學生確認及教師核准）,draft-2026-12-22,Public,docs/Proposal.pdf
+G03/slides/G03_Slides_Outline.md,簡報內容大綱,draft-2026-12-21,Public,slides/G03_Slides_Outline.md
+G03/slides/G03_Slides.pptx,Final presentation PowerPoint deck,final-2026-12-22,Public,slides/G03_Slides.pptx
+G03/slides/G03_Slides.pdf,Final presentation PDF deck,final-2026-12-22,Public,slides/G03_Slides.pdf
+G03/media/README.md,影片連結字幕文字稿及 MP4 交付提醒,draft-2026-12-21,Public,media/README.md
+G03/media/project_video_url.txt,成果影片穩定連結（尚未提供）,not-provided,Pending,media/project_video_url.txt
+G03/media/project_subtitles.srt,影片字幕（尚未提供）,not-provided,Pending,media/project_subtitles.srt
+G03/media/project_transcript.txt,影片文字稿（尚未提供）,not-provided,Pending,media/project_transcript.txt
+G03/docs/Proposal_STATUS.md,提案書草案狀態與教師核准提醒,draft-2026-12-22,Public,docs/Proposal_STATUS.md
+G03/docs/Data_Dictionary.md,資料欄位定義,draft-2026-12-21,Public,docs/Data_Dictionary.md
+G03/docs/Meeting_Summary.md,單人專題無小組會議之狀態說明,not_applicable,Public,docs/Meeting_Summary.md
+G03/docs/Team_Roles.md,單人專題公開版工作說明（僅含姓名不含學號）,draft-2026-12-22,Public,docs/Team_Roles.md
+G03/docs/Team_Roles_Submission.md,含姓名及學號的教師提交版（已加入 .gitignore）,teacher-submission,Restricted,not-in-public-repository
+G03/docs/Testing.md,已執行測試及尚待部署檢查,draft-2026-12-21,Public,docs/Testing.md
+G03/docs/AI_Disclosure.md,AI 與外部 API 使用揭露,draft-2026-12-21,Public,docs/AI_Disclosure.md
+G03/docs/License_List.md,已核對本機套件版本與授權並列出待本人確認的素材來源,draft-2026-12-22,Public,docs/License_List.md
+G03/docs/Deployment.md,Render 公開展示部署步驟,draft-2026-12-21,Public,docs/Deployment.md
+G03/README.md,專案操作、網站分頁及 GitHub 版本狀態,draft-2026-12-22,Public,README.md
+G03/repro/README.md,合成資料重現流程與版本說明,draft-2026-12-21,Public,repro/README.md
+G03/repro/sample_data.csv,固定種子產生的合成示例資料,seed-20261221,Public,repro/sample_data.csv
+G03/repro/generate_demo_data.py,合成資料產生程式,draft-2026-12-21,Public,repro/generate_demo_data.py
+G03/data/cleaned_data.csv,公開網站預設合成訓練資料,seed-20261221,Public,data/cleaned_data.csv
+G03/data/title_features.csv,合成示例標題分類,seed-20261221,Public,data/title_features.csv
+G03/data/hashtag_market_snapshot.csv,固定種子產生的合成市場示例（不是 API 實測）,runtime-generated-synthetic,Public,data/hashtag_market_snapshot.csv
+G03/data/hashtag_quality_api_records.csv,混有真實 YouTube Data API 記錄的本機快取（不公開）,local-api-cache,Restricted,not-in-public-repository
+G03/data/hashtag_quality_snapshot.csv,依本機 API 快取產生的品質快照（不公開）,local-api-cache,Restricted,not-in-public-repository
+G03/.env,API 金鑰與本機環境設定,local-only,Restricted,not-in-repository
+Private original channel rows,27 筆真實影片逐筆資料（未公開）,local-source,Restricted,not-in-repository
+GitHub repository URL,已確認 Public 並設定本機 origin,configured-2026-12-22,Public,https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System
+GitHub main initial commit,遠端僅有 README 初始提交；不代表 G03 成果版本,initial-2026-12-22,Public,https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/commit/9d9304b02e857cc58a2014f197b866f1dabc7a61
+G03 source commit/tag,專題固定版本（g03-submission 分支；g03-submission-v1 tag）,release-v1-2026-12-22,Public,https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/tree/g03-submission-v1
+Render public URL,公開網站 URL（部署後填入）,pending,Pending,not-created
+Course static deployment,/StatSoft115/03/ 外部上傳與驗收尚未完成,pending,Pending,not-tested
