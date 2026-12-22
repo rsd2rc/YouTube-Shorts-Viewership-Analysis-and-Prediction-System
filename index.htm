@@ -28,7 +28,7 @@
         <span class="eyebrow">G03 · STATISTICS & WEB PROJECT</span>
         <h1>YouTube Shorts<br>觀看分析與預測系統</h1>
         <p>輸入影片構想，查看主題判斷、標題表達選擇、Hashtag 情境，以及不同模型的 7 日與 30 日觀看預測區間。</p>
-        <a class="button primary" href="analyzer">開啟系統操作 <span aria-hidden="true">→</span></a>
+        <a class="button primary" href="#page-demo">開啟系統操作 <span aria-hidden="true">→</span></a>
         <div class="facts"><span>第三組 · 統計二 · 李泊潁</span><span>歷史研究樣本：27 部影片</span><span>評估：留一交叉驗證 LOOCV</span><span>預測目標：7 日與 30 日觀看數</span></div>
       </div>
 
@@ -73,12 +73,12 @@
         <div class="steps"><div><b>1</b><h3>輸入影片構想</h3><p>標題、內容簡述、Hashtag、長度與發布日期。</p></div><div><b>2</b><h3>分析主題與標籤</h3><p>呈現主要主題、理由、信心、關鍵字與候選標籤。</p></div><div><b>3</b><h3>比較情境區間</h3><p>檢視原始方案和建議方案的模型估計與限制。</p></div><div><b>4</b><h3>選擇資料庫</h3><p>使用公開合成示例，或上傳自己的歷史影片 CSV。</p></div></div>
       </section>
 
-      <section class="section final-cta fade"><h2>親自試用分析介面</h2><p>公開示範資料為合成資料；若要評估自己的頻道，請上傳歷史影片 CSV。</p><a class="button primary" href="analyzer">前往系統操作</a></section>
+      <section class="section final-cta fade"><h2>親自試用分析介面</h2><p>公開示範資料為合成資料；若要評估自己的頻道，請上傳歷史影片 CSV。</p><a class="button primary" href="#page-demo">前往系統操作</a></section>
     </section>
 
     <section class="page" id="page-demo">
       <div class="section-heading"><span>04 / LIVE DEMO</span><h2>系統操作</h2><p>以下為實際操作介面。公開示範使用合成資料；每次創作者 CSV 上傳僅供當次請求使用，不保存至公開伺服器。</p></div>
-      <div class="callout" id="static-host-note" hidden><b>系統操作目前無法在此網站執行</b><p>此課程網站提供靜態網頁展示，沒有執行 Python 後端的服務。首頁、圖表與報告仍可瀏覽；互動分析功能請在本機啟動專案的 Python 網站伺服器後使用。</p></div>
+      <div class="callout" id="static-host-note" hidden><b>目前顯示系統操作介面預覽</b><p>這個網站空間沒有執行 Python 後端；表單可供檢視，但分析功能需在 G03 專案目錄執行 <code>python web_app.py</code>，再開啟 <code>http://127.0.0.1:8000</code> 使用。</p></div>
       <div class="embed-shell"><iframe src="analyzer" title="YouTube Shorts 分析系統操作介面" loading="lazy"></iframe></div>
     </section>
 
@@ -109,8 +109,21 @@
     </section>
 
     <section class="page" id="page-media">
-      <div class="section-heading"><span>08 / MEDIA</span><h2>成果影片展示</h2><p>這裡保留教師樣版中的影片展示位置；目前尚未提供本專題的實際影片、字幕與文字稿。</p></div>
-      <div class="media-placeholder"><span class="play">▶</span><h3>成果影片待補入</h3><p>請在 G03/media/ 加入核准的影片連結、字幕與文字稿。MP4 依教師指定位置另行上傳。</p></div>
+      <div class="section-heading"><span>08 / MEDIA</span><h2>成果影片展示</h2><p>影片附繁體中文字幕；另可檢視字幕、文字稿與原始講稿 PDF。</p></div>
+      <div class="card">
+        <video id="project-video" controls preload="metadata" playsinline>
+          <source src="media/project_video.mp4" type="video/mp4">
+          <track kind="subtitles" src="media/project_subtitles.vtt" srclang="zh-Hant" label="繁體中文" default>
+          您的瀏覽器不支援 HTML5 影片，請下載 MP4 檔案觀看。
+        </video>
+        <p><a class="text-link" data-video-download href="media/project_video.mp4" download>下載成果影片 MP4</a></p>
+        <div class="card-grid three">
+          <article class="card"><h3>字幕</h3><p><a class="text-link" href="media/project_subtitles.srt" download>下載 SRT 字幕</a></p><p><a class="text-link" href="media/project_subtitles.vtt">檢視網頁字幕 VTT</a></p></article>
+          <article class="card"><h3>文字稿</h3><p><a class="text-link" href="media/project_transcript.txt" download>下載文字稿 TXT</a></p></article>
+          <article class="card"><h3>原始講稿</h3><p><a class="text-link" href="media/project_script.pdf" target="_blank" rel="noopener">開啟講稿 PDF</a></p><p><a class="text-link" href="media/project_script.pdf" download>下載講稿 PDF</a></p></article>
+        </div>
+        <div class="callout"><b>影片另行提交</b><p>網頁提供影片檢視與下載。若教師指定其他平台或 FileZilla 路徑，仍需依該方式另行上傳 MP4，並補上可公開檢視的影片連結。</p></div>
+      </div>
     </section>
   </main>
 

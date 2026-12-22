@@ -29,10 +29,13 @@ G03/docs/Proposal.pdf,提案書 PDF 檔（待學生確認及教師核准）,draf
 G03/slides/G03_Slides_Outline.md,簡報內容大綱,draft-2026-12-21,Public,slides/G03_Slides_Outline.md
 G03/slides/G03_Slides.pptx,Final presentation PowerPoint deck,final-2026-12-22,Public,slides/G03_Slides.pptx
 G03/slides/G03_Slides.pdf,Final presentation PDF deck,final-2026-12-22,Public,slides/G03_Slides.pdf
-G03/media/README.md,影片連結字幕文字稿及 MP4 交付提醒,draft-2026-12-21,Public,media/README.md
-G03/media/project_video_url.txt,成果影片穩定連結（尚未提供）,not-provided,Pending,media/project_video_url.txt
-G03/media/project_subtitles.srt,影片字幕（尚未提供）,not-provided,Pending,media/project_subtitles.srt
-G03/media/project_transcript.txt,影片文字稿（尚未提供）,not-provided,Pending,media/project_transcript.txt
+G03/media/README.md,成果影片與文字材料檔案說明,draft-2026-12-22,Public,media/README.md
+G03/media/project_video.mp4,成果操作展示影片（Git LFS）,provided-2026-12-22,Public,media/project_video.mp4
+G03/media/project_video_url.txt,GitHub LFS 穩定影片檢視連結,release-v2-2026-12-22,Public,media/project_video_url.txt
+G03/media/project_subtitles.srt,提供的繁體中文字幕,provided-2026-12-22,Public,media/project_subtitles.srt
+G03/media/project_subtitles.vtt,供 HTML5 播放器使用的 VTT 字幕（由 SRT 轉換）,generated-2026-12-22,Public,media/project_subtitles.vtt
+G03/media/project_transcript.txt,由提供的講稿 PDF 擷取之文字稿,provided-2026-12-22,Public,media/project_transcript.txt
+G03/media/project_script.pdf,提供的專題口頭報告講稿 PDF,provided-2026-12-22,Public,media/project_script.pdf
 G03/docs/Proposal_STATUS.md,提案書草案狀態與教師核准提醒,draft-2026-12-22,Public,docs/Proposal_STATUS.md
 G03/docs/Data_Dictionary.md,資料欄位定義,draft-2026-12-21,Public,docs/Data_Dictionary.md
 G03/docs/Meeting_Summary.md,單人專題無小組會議之狀態說明,not_applicable,Public,docs/Meeting_Summary.md
@@ -55,6 +58,6 @@ G03/.env,API 金鑰與本機環境設定,local-only,Restricted,not-in-repository
 Private original channel rows,27 筆真實影片逐筆資料（未公開）,local-source,Restricted,not-in-repository
 GitHub repository URL,已確認 Public 並設定本機 origin,configured-2026-12-22,Public,https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System
 GitHub main initial commit,遠端僅有 README 初始提交；不代表 G03 成果版本,initial-2026-12-22,Public,https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/commit/9d9304b02e857cc58a2014f197b866f1dabc7a61
-G03 source commit/tag,專題固定版本（g03-submission 分支；g03-submission-v1 tag）,release-v1-2026-12-22,Public,https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/tree/g03-submission-v1
+G03 source commit/tag,專題固定版本（g03-submission 分支；g03-submission-v2 tag）,release-v2-2026-12-22,Public,https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/tree/g03-submission-v2
 Render public URL,公開網站 URL（部署後填入）,pending,Pending,not-created
 Course static deployment,/StatSoft115/03/ 外部上傳與驗收尚未完成,pending,Pending,not-tested

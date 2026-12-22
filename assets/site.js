@@ -8,17 +8,46 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   buttons.forEach(button=>button.addEventListener('click',()=>switchTab(button.dataset.tab)));
 
-  // The course host serves static files only; it cannot run the Python analyzer.
   const courseStaticHost = location.hostname === 'infostat.nccu.edu.tw'
     && location.pathname.startsWith('/StatSoft115/03/');
-  if(courseStaticHost){
-    const note=document.getElementById('static-host-note');
-    const frame=document.querySelector('#page-demo .embed-shell');
+  const note=document.getElementById('static-host-note');
+  const frame=document.querySelector('#page-demo .embed-shell');
+  const analyzerFrame=frame ? frame.querySelector('iframe') : null;
+  const video=document.getElementById('project-video');
+  const hostedVideoUrl='https://media.githubusercontent.com/media/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/g03-submission-v2/media/project_video.mp4';
+  const showStaticPreview=()=>{
     if(note) note.hidden=false;
-    if(frame) frame.hidden=true;
-    document.querySelectorAll('a[href="analyzer"]').forEach(link=>{
-      link.href='#page-demo';
-      link.addEventListener('click',()=>switchTab('demo'));
-    });
+    if(analyzerFrame) analyzerFrame.src=new URL('web/index.html',location.href).href;
+    if(video){
+      video.querySelector('source').src=hostedVideoUrl;
+      video.load();
+    }
+    const videoDownload=document.querySelector('[data-video-download]');
+    if(videoDownload){
+      videoDownload.href=hostedVideoUrl;
+      videoDownload.removeAttribute('download');
+      videoDownload.target='_blank';
+      videoDownload.rel='noopener';
+    }
+  };
+  if(courseStaticHost || location.protocol==='file:'){
+    showStaticPreview();
+  }else{
+    fetch(new URL('healthz',location.href),{cache:'no-store'})
+      .then(response=>{
+        if(!response.ok) throw new Error('Backend health check failed.');
+        return response.text();
+      })
+      .then(body=>{
+        if(body.trim()!=='ok') throw new Error('Backend health check returned an unexpected response.');
+      })
+      .catch(showStaticPreview);
   }
+
+  document.querySelectorAll('a[href="#page-demo"]').forEach(link=>{
+    link.addEventListener('click',event=>{
+      event.preventDefault();
+      switchTab('demo');
+    });
+  });
 });

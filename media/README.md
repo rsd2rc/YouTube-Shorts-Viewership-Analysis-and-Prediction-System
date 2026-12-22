@@ -1,8 +1,9 @@
-# 影片與字幕交付
+# 成果影片與文字材料
 
-本工作區沒有找到最終展示影片、影片公開連結、字幕或逐字稿，因此此目錄目前只有清單說明。請補上：
+- `project_video.mp4`：成果操作展示影片；使用 Git LFS 儲存，GitHub 原始媒體連結見 `project_video_url.txt`。
+- `project_subtitles.srt`：提供的繁體中文字幕。
+- `project_subtitles.vtt`：由 SRT 時間碼轉換，供網頁影片播放器載入。
+- `project_transcript.txt`：從原始講稿 PDF 擷取的純文字稿。
+- `project_script.pdf`：提供的講稿 PDF 原檔。
 
-- 已公開或校內可檢視的影片連結（或依教師指示提供存取方式）。
-- 字幕檔（例如 `.srt`／`.vtt`）與文字稿。
-- 影片中使用的音樂、畫面、素材來源及授權資訊。
-- MP4 檔案依教師指定位置另行上傳；不要直接放入 GitHub repository。
+網站可以播放及下載 MP4，也提供字幕、文字稿與原始講稿。GitHub 上的大型影片使用 Git LFS；課程若要求另傳 MP4，仍須依教師指定平台或 FileZilla 路徑另行上傳。影片來源、音樂及畫面素材的權利請依實際使用素材與課程規範確認。

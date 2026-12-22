@@ -2,12 +2,15 @@
 
 ## 已執行
 
-- `python -m unittest discover -s tests -v`：17 項測試通過。
+- `python -m unittest discover -s tests -v`：19 項測試通過；新增影片 Range 回應及 VTT 路由測試。
 - `python -m py_compile`：模型、agent、web app Python 檔語法檢查通過。
 - `node --check`：`index.htm` 內嵌 JavaScript 語法檢查通過。
 - Integrated Models 1–6：以 27 筆原始頻道資料執行 LOOCV，指標另見 `report/G03_Report.md`。
 - G03 版模型：以 27 筆合成 demo 資料執行 LOOCV；該結果只驗證程式可重現，不代表真實預測能力。
 - ggplot2 評估圖：成功輸出 4 張 PNG 與 4 個 PDF；巢狀 PNG 資源路由回應 `image/png`，資產路徑越界請求回應 404。
+- 成果影片：MP4 為 194,135,467 bytes，已設定 Git LFS；伺服器支援 Range 分段傳輸，測試 `bytes=0-31` 回傳 HTTP 206。
+- 字幕：SRT 有 272 個有效 cue，最後時間碼為 00:09:48.509；播放器使用相同時間軸的 VTT 副本。
+- 網頁預覽：本機後端可載入完整系統操作表單與 588.5 秒影片；靜態伺服器會顯示操作介面預覽和後端不可用提示，不再空白。
 
 ## 尚待現場確認
 

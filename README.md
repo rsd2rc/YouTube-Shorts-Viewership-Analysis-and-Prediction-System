@@ -9,6 +9,7 @@
 - `docs/Team_Roles.md`：公開版分工說明，不含學號。
 - `docs/Team_Roles_Submission.md`：含學生姓名與學號的教師提交版；已加入 `.gitignore`，不可公開上傳。
 - `report/G03_Report.docx`、`report/G03_Report.pdf`：公開報告版本，已移除學號；原始教師提交版另存並排除於公開 repository。
+- `media/`：成果影片、SRT/VTT 字幕、從講稿 PDF 擷取的 TXT 文字稿，以及原始講稿 PDF。MP4 以 Git LFS 儲存。
 - `docs/License_List.md`：專案素材、相依套件及授權狀態。
 - `G03_manifest.csv`：交付檔案與公開狀態清單。
 
@@ -25,13 +26,15 @@ python web_app.py
 
 瀏覽器開啟 `http://127.0.0.1:8000`。公開示範資料是合成資料，不代表真實頻道表現。上傳 CSV 僅供分析流程使用；公開模式不會保存使用者上傳資料。OpenAI 與 YouTube API 金鑰須由使用者自行設定，不能提交至 repository。
 
-課程靜態網站只能提供首頁、圖表、文件與流程圖，不能執行 Python 分析後端。若要讓外部訪客互動操作，仍須部署 Python 服務並設定相應 API。
+系統操作分頁會檢查後端狀態。課程靜態網站只能展示分析器介面預覽，不能執行 Python 分析；需要實際互動時，請啟動本機伺服器或部署 Python 服務。
+
+成果影片及字幕可在成果影片分頁播放；課程若指定 MP4 另行上傳或教師網站空間，仍須依教師提供的平台／FileZilla 資訊完成該次提交。
 
 ## GitHub 版本狀態
 
 公開 repository：[rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System](https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System)。本機 `origin` 已設定。
 
-截至 2026-12-22，遠端預設分支 `main` 保留 README 初始提交 [`9d9304b`](https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/commit/9d9304b02e857cc58a2014f197b866f1dabc7a61)。G03 成果另固定於 [`g03-submission`](https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/tree/g03-submission) 分支及 [`g03-submission-v1`](https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/tree/g03-submission-v1) tag；不覆蓋 `main`。
+截至 2026-12-22，遠端預設分支 `main` 保留 README 初始提交 [`9d9304b`](https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/commit/9d9304b02e857cc58a2014f197b866f1dabc7a61)。G03 成果另固定於 [`g03-submission`](https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/tree/g03-submission) 分支及 [`g03-submission-v2`](https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/tree/g03-submission-v2) tag；不覆蓋 `main`。
 
 暖色系視覺與兩張流程圖由學生與 AI 協作設計。專案目前沒有 `LICENSE`，不宣稱採用開源授權。公開版本已排除 `.env`、原始頻道資料、教師提交版個人資料及 YouTube API 快取。不要以 force push 覆蓋遠端 `main`。
 

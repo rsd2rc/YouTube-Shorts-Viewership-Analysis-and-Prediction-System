@@ -9,7 +9,7 @@ import sys
 import tempfile
 from threading import Thread
 import unittest
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 from unittest.mock import patch
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
@@ -26,6 +26,32 @@ import web_app
 
 
 class PhaseSevenEightTests(unittest.TestCase):
+    def test_video_route_supports_byte_ranges_and_subtitle_content_type(self):
+        server = web_app.ThreadingHTTPServer(("127.0.0.1", 0), web_app.ShortsWebHandler)
+        thread = Thread(target=server.serve_forever)
+        thread.start()
+        try:
+            request = Request(
+                f"http://127.0.0.1:{server.server_port}/media/project_video.mp4",
+                headers={"Range": "bytes=0-31"},
+            )
+            with urlopen(request) as response:
+                self.assertEqual(response.status, 206)
+                self.assertEqual(response.headers["Content-Range"], "bytes 0-31/194135467")
+                self.assertEqual(response.headers["Accept-Ranges"], "bytes")
+                self.assertEqual(len(response.read()), 32)
+            with urlopen(f"http://127.0.0.1:{server.server_port}/media/project_subtitles.vtt") as response:
+                self.assertEqual(response.status, 200)
+                self.assertIn("text/vtt", response.headers["Content-Type"])
+                subtitles = response.read()
+                self.assertTrue(subtitles.startswith(b"\xef\xbb\xbfWEBVTT"))
+                self.assertEqual(subtitles.count(b" --> "), 272)
+                self.assertNotIn(b",", b"\n".join(line for line in subtitles.splitlines() if b" --> " in line))
+        finally:
+            server.shutdown()
+            thread.join()
+            server.server_close()
+
     def test_proposal_documents_are_served_with_expected_content_types(self):
         server = web_app.ThreadingHTTPServer(("127.0.0.1", 0), web_app.ShortsWebHandler)
         thread = Thread(target=server.serve_forever)

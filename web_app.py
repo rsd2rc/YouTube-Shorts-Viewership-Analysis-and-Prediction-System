@@ -331,9 +331,83 @@ class ShortsWebHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _send_media_file(self, file_path: Path, content_type: str):
+        size = file_path.stat().st_size
+        start = 0
+        end = size - 1
+        status = 200
+        range_header = self.headers.get("Range")
+        if range_header:
+            match = re.fullmatch(r"bytes=(\d*)-(\d*)", range_header.strip())
+            if not match or size == 0 or not any(match.groups()):
+                self.send_response(416)
+                self.send_header("Content-Range", f"bytes */{size}")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            first, last = match.groups()
+            if first:
+                start = int(first)
+                end = int(last) if last else end
+            else:
+                suffix_length = int(last)
+                if suffix_length == 0:
+                    self.send_response(416)
+                    self.send_header("Content-Range", f"bytes */{size}")
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                    return
+                start = max(size - suffix_length, 0)
+            end = min(end, size - 1)
+            if start >= size or start > end:
+                self.send_response(416)
+                self.send_header("Content-Range", f"bytes */{size}")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            status = 206
+        length = end - start + 1
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(length))
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Cache-Control", "no-store")
+        if status == 206:
+            self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+        self.end_headers()
+        if self.command == "HEAD":
+            return
+        with file_path.open("rb") as media_file:
+            media_file.seek(start)
+            remaining = length
+            while remaining:
+                chunk = media_file.read(min(64 * 1024, remaining))
+                if not chunk:
+                    break
+                self.wfile.write(chunk)
+                remaining -= len(chunk)
+
     def do_GET(self):
         if self.path == "/analyzer":
             self._send(200, (PROJECT_DIR / "web" / "index.html").read_bytes(), "text/html; charset=utf-8")
+            return
+        media_routes = {
+            "/media/project_video.mp4": ("project_video.mp4", "video/mp4"),
+            "/media/project_subtitles.srt": ("project_subtitles.srt", "application/x-subrip; charset=utf-8"),
+            "/media/project_subtitles.vtt": ("project_subtitles.vtt", "text/vtt; charset=utf-8"),
+            "/media/project_transcript.txt": ("project_transcript.txt", "text/plain; charset=utf-8"),
+            "/media/project_script.pdf": ("project_script.pdf", "application/pdf"),
+        }
+        if self.path in media_routes:
+            filename, content_type = media_routes[self.path]
+            media_path = PROJECT_DIR / "media" / filename
+            if media_path.is_file():
+                self._send_media_file(media_path, content_type)
+            else:
+                self._send(404, b"Not found", "text/plain; charset=utf-8")
+            return
+        if self.path == "/healthz":
+            self._send(200, b"ok", "text/plain; charset=utf-8")
             return
         report_routes = {
             "/report/G03_Report.md": ("G03_Report.md", "text/markdown; charset=utf-8"),
@@ -388,9 +462,6 @@ class ShortsWebHandler(BaseHTTPRequestHandler):
                 self._send(200, sample_path.read_bytes(), "text/csv; charset=utf-8; header=present")
             else:
                 self._send(404, b"Not found", "text/plain; charset=utf-8")
-            return
-        if self.path == "/healthz":
-            self._send(200, b"ok", "text/plain; charset=utf-8")
             return
         if self.path.startswith("/assets/"):
             asset_root = ASSET_DIR.resolve()
