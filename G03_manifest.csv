@@ -58,6 +58,6 @@ G03/.env,API 金鑰與本機環境設定,local-only,Restricted,not-in-repository
 Private original channel rows,27 筆真實影片逐筆資料（未公開）,local-source,Restricted,not-in-repository
 GitHub repository URL,已確認 Public 並設定本機 origin,configured-2026-12-22,Public,https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System
 GitHub main initial commit,遠端僅有 README 初始提交；不代表 G03 成果版本,initial-2026-12-22,Public,https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/commit/9d9304b02e857cc58a2014f197b866f1dabc7a61
-G03 source commit/tag,專題固定版本（g03-submission 分支；g03-submission-v2 tag）,release-v2-2026-12-22,Public,https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/tree/g03-submission-v2
+G03 source commit/tag,專題固定版本（g03-submission 分支；g03-submission-v3 tag）,release-v3-2026-12-22,Public,https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/tree/g03-submission-v3
 Render public URL,公開網站 URL（部署後填入）,pending,Pending,not-created
 Course static deployment,/StatSoft115/03/ 外部上傳與驗收尚未完成,pending,Pending,not-tested

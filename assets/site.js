@@ -14,12 +14,13 @@ document.addEventListener('DOMContentLoaded',()=>{
   const frame=document.querySelector('#page-demo .embed-shell');
   const analyzerFrame=frame ? frame.querySelector('iframe') : null;
   const video=document.getElementById('project-video');
+  const videoSource=video ? video.querySelector('source') : null;
   const hostedVideoUrl='https://media.githubusercontent.com/media/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/g03-submission-v2/media/project_video.mp4';
   const showStaticPreview=()=>{
     if(note) note.hidden=false;
     if(analyzerFrame) analyzerFrame.src=new URL('web/index.html',location.href).href;
-    if(video){
-      video.querySelector('source').src=hostedVideoUrl;
+    if(video && videoSource){
+      videoSource.src=hostedVideoUrl;
       video.load();
     }
     const videoDownload=document.querySelector('[data-video-download]');
@@ -30,7 +31,14 @@ document.addEventListener('DOMContentLoaded',()=>{
       videoDownload.rel='noopener';
     }
   };
-  if(courseStaticHost || location.protocol==='file:'){
+  const staticPreviewHost=courseStaticHost || location.protocol==='file:' || location.hostname.endsWith('.github.io');
+  const loadLocalVideo=()=>{
+    if(video && videoSource){
+      videoSource.src=new URL('media/project_video.mp4',location.href).href;
+      video.load();
+    }
+  };
+  if(staticPreviewHost){
     showStaticPreview();
   }else{
     fetch(new URL('healthz',location.href),{cache:'no-store'})
@@ -40,6 +48,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       })
       .then(body=>{
         if(body.trim()!=='ok') throw new Error('Backend health check returned an unexpected response.');
+        loadLocalVideo();
       })
       .catch(showStaticPreview);
   }

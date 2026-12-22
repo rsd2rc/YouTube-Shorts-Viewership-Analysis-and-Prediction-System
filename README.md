@@ -34,13 +34,13 @@ python web_app.py
 
 公開 repository：[rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System](https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System)。本機 `origin` 已設定。
 
-截至 2026-12-22，遠端預設分支 `main` 保留 README 初始提交 [`9d9304b`](https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/commit/9d9304b02e857cc58a2014f197b866f1dabc7a61)。G03 成果另固定於 [`g03-submission`](https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/tree/g03-submission) 分支及 [`g03-submission-v2`](https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/tree/g03-submission-v2) tag；不覆蓋 `main`。
+截至 2026-12-22，遠端預設分支 `main` 保留 README 初始提交 [`9d9304b`](https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/commit/9d9304b02e857cc58a2014f197b866f1dabc7a61)。G03 成果另固定於 [`g03-submission`](https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/tree/g03-submission) 分支及 [`g03-submission-v3`](https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/tree/g03-submission-v3) tag；不覆蓋 `main`。
 
 暖色系視覺與兩張流程圖由學生與 AI 協作設計。專案目前沒有 `LICENSE`，不宣稱採用開源授權。公開版本已排除 `.env`、原始頻道資料、教師提交版個人資料及 YouTube API 快取。不要以 force push 覆蓋遠端 `main`。
 
 ## 部署
 
-`render.yaml` 是 Render Blueprint 設定。公開部署前請先建立 GitHub repository 並推送，再連接 Render 建立 Web Service。Render Free 服務可能在閒置後休眠，且免費檔案系統不保證持久保存；請參閱 `docs/Deployment.md`。
+`render.yaml` 是 Render Blueprint 設定。GitHub repository 已建立並更新至 `g03-submission`；若要公開互動式後端，請將現有 repository 連接至 Render 建立 Web Service。Render Free 服務可能在閒置後休眠，且免費檔案系統不保證持久保存；請參閱 `docs/Deployment.md`。
 
 ## 重現與資料
 
