@@ -15,10 +15,35 @@ document.addEventListener('DOMContentLoaded',()=>{
   const analyzerFrame=frame ? frame.querySelector('iframe') : null;
   const video=document.getElementById('project-video');
   const videoSource=video ? video.querySelector('source') : null;
+  const volumeSlider=document.getElementById('video-volume');
+  const volumeValue=document.getElementById('video-volume-value');
+  const muteToggle=document.getElementById('video-mute-toggle');
   const hostedVideoUrl='https://media.githubusercontent.com/media/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/g03-submission-v2/media/project_video.mp4';
+  const syncVolumeControls=()=>{
+    if(!video || !volumeSlider || !volumeValue || !muteToggle) return;
+    volumeSlider.value=String(video.volume);
+    volumeValue.value=`${Math.round(video.volume*100)}%`;
+    muteToggle.textContent=video.muted ? '開啟聲音' : '靜音影片';
+    muteToggle.setAttribute('aria-pressed',String(video.muted));
+  };
+  if(video && volumeSlider && volumeValue && muteToggle){
+    volumeSlider.addEventListener('input',()=>{
+      video.volume=Number(volumeSlider.value);
+      if(video.volume>0) video.muted=false;
+      syncVolumeControls();
+    });
+    muteToggle.addEventListener('click',()=>{
+      video.muted=!video.muted;
+      syncVolumeControls();
+    });
+    video.addEventListener('volumechange',syncVolumeControls);
+    syncVolumeControls();
+  }
   const showStaticPreview=()=>{
     if(note) note.hidden=false;
-    if(analyzerFrame) analyzerFrame.src=new URL('web/index.html',location.href).href;
+    if(analyzerFrame) analyzerFrame.src=hostedAnalyzerUrl;
+    const analyzerLink=document.getElementById('hosted-analyzer-link');
+    if(analyzerLink) analyzerLink.href=hostedAnalyzerUrl;
     if(video && videoSource){
       videoSource.src=hostedVideoUrl;
       video.load();
@@ -32,6 +57,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     }
   };
   const staticPreviewHost=courseStaticHost || location.protocol==='file:' || location.hostname.endsWith('.github.io');
+  const hostedAnalyzerUrl='https://g03-shorts-analysis.onrender.com/analyzer';
   const loadLocalVideo=()=>{
     if(video && videoSource){
       videoSource.src=new URL('media/project_video.mp4',location.href).href;

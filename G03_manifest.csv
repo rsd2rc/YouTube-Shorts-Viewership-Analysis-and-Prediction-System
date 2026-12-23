@@ -1,7 +1,12 @@
 ﻿filename,purpose,version,public_or_restricted,relative_path_or_stable_link
-G03/index.htm,專題介紹簡報流程圖系統操作報告與影片分頁,draft-2026-12-22,Public,index.htm
-G03/assets/site.css,首頁本地樣式與流程圖版面,draft-2026-12-22,Public,assets/site.css
-G03/assets/site.js,首頁分頁互動腳本,draft-2026-12-21,Public,assets/site.js
+G03/index.htm,專題介紹簡報流程圖系統操作報告與影片分頁（含逐頁文件預覽及音量控制）,candidate-v4-2026-12-23,Public,index.htm
+G03/document-preview.html,提案報告簡報逐頁網頁檢視器,site-preview-v4-2026-12-23,Public,document-preview.html
+G03/assets/site.css,首頁樣式與流程圖及影片音量控制版面,site-controls-v4-2026-12-23,Public,assets/site.css
+G03/assets/site.js,首頁分頁與自訂影片音量控制互動,site-controls-v4-2026-12-23,Public,assets/site.js
+G03/assets/document-preview.js,文件逐頁預覽控制與頁面切換,site-preview-v4-2026-12-23,Public,assets/document-preview.js
+G03/assets/document-preview/proposal/,學生確認提案 PDF 的 5 頁 JPEG 預覽,derived-pdf-pages-2026-12-23,Public,assets/document-preview/proposal/
+G03/assets/document-preview/report/,公開報告 PDF 的 15 頁 JPEG 預覽,derived-pdf-pages-2026-12-23,Public,assets/document-preview/report/
+G03/assets/document-preview/slides/,公開簡報 PDF 的 12 頁 JPEG 預覽（封面已遮除學號）,derived-pdf-pages-2026-12-23,Public,assets/document-preview/slides/
 G03/assets/diagrams/從資料整理到新影片預測的完整流程圖.png,學生與 AI 協作製作的資料整理及預測流程圖,student-ai-collaboration-2026-12-22,Public,assets/diagrams/從資料整理到新影片預測的完整流程圖.png
 G03/assets/diagrams/模型滾動修正與持續學習流程圖.png,學生與 AI 協作製作的模型滾動修正流程圖,student-ai-collaboration-2026-12-22,Public,assets/diagrams/模型滾動修正與持續學習流程圖.png
 G03/assets/charts.css,評估圖表響應式樣式,draft-2026-12-21,Public,assets/charts.css
@@ -15,49 +20,65 @@ G03/output/figures/model_7d_rmse.pdf,Model 1 至 6 的 7 日 RMSE 圖表 PDF,for
 G03/output/figures/model_30d_rmse.pdf,Model 1 至 6 的 30 日 RMSE 圖表 PDF,formal_report_metrics,Public,output/figures/model_30d_rmse.pdf
 G03/analysis/model_comparison_metrics.csv,圖表使用的正式彙總誤差指標,draft-2026-12-21,Public,analysis/model_comparison_metrics.csv
 G03/analysis/ggplot_model_comparison.R,使用 ggplot2 重建四張評估圖的 R 程式,draft-2026-12-21,Public,analysis/ggplot_model_comparison.R
+G03/analysis/01_data_tidy.py,原始資料整理程式（執行需自行提供資料）,candidate-v4-2026-12-23,Public,analysis/01_data_tidy.py
+G03/agent/shorts_assistant.py,影片分析與預測流程控制程式,candidate-v4-2026-12-23,Public,agent/shorts_assistant.py
+G03/agent/title_analysis.py,標題主題分類與文案分析程式,candidate-v4-2026-12-23,Public,agent/title_analysis.py
+G03/agent/topic_market.py,YouTube 公開市場搜尋整合程式,candidate-v4-2026-12-23,Public,agent/topic_market.py
+G03/agent/youtube_api.py,YouTube Data API 呼叫程式（不含金鑰）,candidate-v4-2026-12-23,Public,agent/youtube_api.py
+G03/model/02_model.py,基礎觀看數預測模型,candidate-v4-2026-12-23,Public,model/02_model.py
+G03/model/features.py,模型特徵處理與資料載入,candidate-v4-2026-12-23,Public,model/features.py
+G03/model/feature_evaluation.py,候選特徵評估程式,candidate-v4-2026-12-23,Public,model/feature_evaluation.py
+G03/model/integrated_models.py,整合模型、合成示例及市場分析程式,candidate-v4-2026-12-23,Public,model/integrated_models.py
+G03/model/predict.py,模型預測與區間計算程式,candidate-v4-2026-12-23,Public,model/predict.py
 G03/web/index.html,Shorts 分析輸入與結果介面,draft-2026-12-21,Public,web/index.html
-G03/web_app.py,網站 API 與公開模式後端及提案文件路由,draft-2026-12-22,Public,web_app.py
-G03/tests/test_phase_7_8.py,整合模型測試及提案文件路由回歸測試,draft-2026-12-22,Public,tests/test_phase_7_8.py
+G03/web_app.py,網站 API、UTF-8 資產路由與公開模式後端,site-controls-v4-2026-12-23,Public,web_app.py
+G03/tests/test_phase_7_8.py,模型整合、文件預覽、影片、UTF-8 路由及資料隔離測試,candidate-v4-2026-12-23,Public,tests/test_phase_7_8.py
 G03/report/G03_Report.md,專案最終定案報告（Markdown）,final-2026-12-21,Public,report/G03_Report.md
 G03/report/G03_Report.docx,公開版 Word 報告（已移除學號）,final-2026-12-22,Public,report/G03_Report.docx
 G03/report/G03_Report.pdf,公開版 PDF 報告（已移除學號）,final-2026-12-22,Public,report/G03_Report.pdf
 G03/report/G03_Report_Submission.docx,原始教師提交版報告（含學號；不公開）,teacher-submission,Restricted,not-in-public-repository
 G03/report/G03_Report_Submission.pdf,原始教師提交版報告（含學號；不公開）,teacher-submission,Restricted,not-in-public-repository
-G03/docs/Proposal.md,依學生提供架構及目前系統內容修訂的提案書草案,draft-2026-12-22,Public,docs/Proposal.md
-G03/docs/Proposal.docx,提案書 Word 檔（待學生確認及教師核准）,draft-2026-12-22,Public,docs/Proposal.docx
-G03/docs/Proposal.pdf,提案書 PDF 檔（待學生確認及教師核准）,draft-2026-12-22,Public,docs/Proposal.pdf
+G03/docs/Proposal.md,學生確認內容的提案定稿,final-student-confirmed-2026-12-23,Public,docs/Proposal.md
+G03/docs/Proposal.docx,學生確認內容的提案 Word 定稿,final-student-confirmed-2026-12-23,Public,docs/Proposal.docx
+G03/docs/Proposal.pdf,學生確認內容的提案 PDF 定稿,final-student-confirmed-2026-12-23,Public,docs/Proposal.pdf
 G03/slides/G03_Slides_Outline.md,簡報內容大綱,draft-2026-12-21,Public,slides/G03_Slides_Outline.md
-G03/slides/G03_Slides.pptx,Final presentation PowerPoint deck,final-2026-12-22,Public,slides/G03_Slides.pptx
-G03/slides/G03_Slides.pdf,Final presentation PDF deck,final-2026-12-22,Public,slides/G03_Slides.pdf
+G03/slides/G03_Slides.pptx,公開簡報 PowerPoint 定稿（封面已遮除學號）,final-public-id-redacted-2026-12-23,Public,slides/G03_Slides.pptx
+G03/slides/G03_Slides.pdf,公開簡報 PDF 定稿（封面已遮除學號）,final-public-id-redacted-2026-12-23,Public,slides/G03_Slides.pdf
 G03/media/README.md,成果影片與文字材料檔案說明,draft-2026-12-22,Public,media/README.md
-G03/media/project_video.mp4,成果操作展示影片（Git LFS）,provided-2026-12-22,Public,media/project_video.mp4
+G03/media/project_video.mp4,成果影片 MP4 不含於成果 ZIP 並依課程位置另行上傳,provided-2026-12-22-separate-upload,Public,separate-upload-required; see media/project_video_url.txt
 G03/media/project_video_url.txt,GitHub LFS 穩定影片檢視連結,release-v2-2026-12-22,Public,media/project_video_url.txt
 G03/media/project_subtitles.srt,提供的繁體中文字幕,provided-2026-12-22,Public,media/project_subtitles.srt
 G03/media/project_subtitles.vtt,供 HTML5 播放器使用的 VTT 字幕（由 SRT 轉換）,generated-2026-12-22,Public,media/project_subtitles.vtt
 G03/media/project_transcript.txt,由提供的講稿 PDF 擷取之文字稿,provided-2026-12-22,Public,media/project_transcript.txt
 G03/media/project_script.pdf,提供的專題口頭報告講稿 PDF,provided-2026-12-22,Public,media/project_script.pdf
-G03/docs/Proposal_STATUS.md,提案書草案狀態與教師核准提醒,draft-2026-12-22,Public,docs/Proposal_STATUS.md
+G03/docs/Proposal_STATUS.md,學生確認提案已定稿狀態,final-student-confirmed-2026-12-23,Public,docs/Proposal_STATUS.md
 G03/docs/Data_Dictionary.md,資料欄位定義,draft-2026-12-21,Public,docs/Data_Dictionary.md
 G03/docs/Meeting_Summary.md,單人專題無小組會議之狀態說明,not_applicable,Public,docs/Meeting_Summary.md
 G03/docs/Team_Roles.md,單人專題公開版工作說明（僅含姓名不含學號）,draft-2026-12-22,Public,docs/Team_Roles.md
 G03/docs/Team_Roles_Submission.md,含姓名及學號的教師提交版（已加入 .gitignore）,teacher-submission,Restricted,not-in-public-repository
-G03/docs/Testing.md,已執行測試及尚待部署檢查,draft-2026-12-21,Public,docs/Testing.md
+G03/docs/Testing.md,已執行測試及瀏覽器驗證紀錄,candidate-v4-2026-12-23,Public,docs/Testing.md
 G03/docs/AI_Disclosure.md,AI 與外部 API 使用揭露,draft-2026-12-21,Public,docs/AI_Disclosure.md
 G03/docs/License_List.md,已核對本機套件版本與授權並列出待本人確認的素材來源,draft-2026-12-22,Public,docs/License_List.md
-G03/docs/Deployment.md,Render 公開展示部署步驟,draft-2026-12-21,Public,docs/Deployment.md
-G03/README.md,專案操作、網站分頁及 GitHub 版本狀態,draft-2026-12-22,Public,README.md
+G03/docs/Deployment.md,Render Blueprint 公開展示部署步驟,candidate-v4-2026-12-23,Public,docs/Deployment.md
+G03/README.md,專案操作、上傳內容及 GitHub 版本狀態,candidate-v4-2026-12-23,Public,README.md
 G03/repro/README.md,合成資料重現流程與版本說明,draft-2026-12-21,Public,repro/README.md
 G03/repro/sample_data.csv,固定種子產生的合成示例資料,seed-20261221,Public,repro/sample_data.csv
-G03/repro/generate_demo_data.py,合成資料產生程式,draft-2026-12-21,Public,repro/generate_demo_data.py
+G03/repro/generate_demo_data.py,固定種子合成資料產生程式且不覆寫 API 快取,candidate-v4-2026-12-23,Public,repro/generate_demo_data.py
+G03/repro/README.md,公開合成資料重現及固定版本說明,candidate-v4-2026-12-23,Public,repro/README.md
+G03/requirements.txt,Python 執行環境相依套件固定版本,candidate-v4-2026-12-23,Public,requirements.txt
+G03/render.yaml,Render Python Web Service Blueprint 設定,candidate-v4-2026-12-23,Public,render.yaml
+G03/.python-version,Python 執行版本指定,candidate-v4-2026-12-23,Public,.python-version
+G03/.gitattributes,Git LFS 大型影片追蹤設定,candidate-v4-2026-12-23,Public,.gitattributes
 G03/data/cleaned_data.csv,公開網站預設合成訓練資料,seed-20261221,Public,data/cleaned_data.csv
 G03/data/title_features.csv,合成示例標題分類,seed-20261221,Public,data/title_features.csv
 G03/data/hashtag_market_snapshot.csv,固定種子產生的合成市場示例（不是 API 實測）,runtime-generated-synthetic,Public,data/hashtag_market_snapshot.csv
+G03/data/hashtag_quality_demo_records.csv,固定種子產生並明確標記的合成 Hashtag 品質示例,seed-20261221,Public,data/hashtag_quality_demo_records.csv
 G03/data/hashtag_quality_api_records.csv,混有真實 YouTube Data API 記錄的本機快取（不公開）,local-api-cache,Restricted,not-in-public-repository
 G03/data/hashtag_quality_snapshot.csv,依本機 API 快取產生的品質快照（不公開）,local-api-cache,Restricted,not-in-public-repository
 G03/.env,API 金鑰與本機環境設定,local-only,Restricted,not-in-repository
 Private original channel rows,27 筆真實影片逐筆資料（未公開）,local-source,Restricted,not-in-repository
 GitHub repository URL,已確認 Public 並設定本機 origin,configured-2026-12-22,Public,https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System
 GitHub main initial commit,遠端僅有 README 初始提交；不代表 G03 成果版本,initial-2026-12-22,Public,https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/commit/9d9304b02e857cc58a2014f197b866f1dabc7a61
-G03 source commit/tag,專題固定版本（g03-submission 分支；g03-submission-v3 tag）,release-v3-2026-12-22,Public,https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/tree/g03-submission-v3
-Render public URL,公開網站 URL（部署後填入）,pending,Pending,not-created
-Course static deployment,/StatSoft115/03/ 外部上傳與驗收尚未完成,pending,Pending,not-tested
+G03 source commit/tag,發布後固定於 g03-submission-v4；舊 tag 歷史維持不變,release-candidate-v4,Public,https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/tree/g03-submission-v4
+Render public URL,Python 分析服務（部署驗收後更新）,pending,Pending,https://g03-shorts-analysis.onrender.com
+Course static deployment,學生已上傳靜態成果頁；需換上本版以連接 Render 分析器,needs-analyzer-link-update,Pending,/StatSoft115/03/

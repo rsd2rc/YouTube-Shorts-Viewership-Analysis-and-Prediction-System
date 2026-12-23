@@ -18,7 +18,7 @@ python model/integrated_models.py
 python -m unittest discover -s tests -v
 ```
 
-`sample_data.csv`、`data/cleaned_data.csv`、`data/title_features.csv` 與 Hashtag 品質 API records 由 `generate_demo_data.py` 的固定亂數種子產生。它們不是原始頻道資料，不能重現正式專題的 27 部真實影片指標。
+`sample_data.csv`、`data/cleaned_data.csv`、`data/title_features.csv`、`data/hashtag_market_snapshot.csv` 與 `data/hashtag_quality_demo_records.csv` 由 `generate_demo_data.py` 的固定亂數種子產生。品質示例會標記為合成資料，不會讀取或覆寫 `data/hashtag_quality_api_records.csv` 等本機 API 快取。它們不是原始頻道資料，不能重現正式專題的 27 部真實影片指標。
 
 ## 執行網站
 
@@ -31,6 +31,7 @@ python web_app.py
 ## 固定版本與來源
 
 - 公開示例資料固定 seed：`20261221`。
-- 程式版本：以 Git commit SHA 為準；首次發布前填入本頁與 `G03_manifest.csv`。
-- GitHub repository URL：建立並推送後填入本頁與 `G03_manifest.csv`。
+- GitHub repository：<https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System>
+- 最近公開固定版本：tag `g03-submission-v3`，commit `690536a1dec17d91176c75a21408c7a4ebcd01e6`。此版本不包含本上傳包的本機修正；本上傳包須以 ZIP 檔及其 SHA-256 作為待發布候選版識別。
+- GitHub repository 尚未發布本上傳包內容；推送新版前須先確認公開檔案不含受限資料。
 - 原始頻道資料：不公開；正式報告中的原始資料評估值不由此合成資料重現。

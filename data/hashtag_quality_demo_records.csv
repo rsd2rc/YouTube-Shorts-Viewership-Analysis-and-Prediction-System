@@ -1,0 +1,6 @@
+﻿hashtag,search_date,sample_view_median,sample_view_count,exact_match_rate,quality_score,score_method,data_source
+示範互動,2026-12-21,3500,8,0.55,0.6223842533042334,synthetic teaching sample; not YouTube API data,synthetic demo only
+示範反應,2026-12-21,5300,9,0.6000000000000001,0.6713994406761193,synthetic teaching sample; not YouTube API data,synthetic demo only
+示範遊戲,2026-12-21,7100,10,0.65,0.7155375964391011,synthetic teaching sample; not YouTube API data,synthetic demo only
+示範造型,2026-12-21,8900,11,0.7000000000000001,0.737031863890286,synthetic teaching sample; not YouTube API data,synthetic demo only
+示範頻道,2026-12-21,10700,12,0.75,0.7568638733032163,synthetic teaching sample; not YouTube API data,synthetic demo only

@@ -11,6 +11,7 @@ import re
 import sys
 from threading import Lock
 import traceback
+from urllib.parse import unquote
 
 import numpy as np
 import pandas as pd
@@ -391,6 +392,9 @@ class ShortsWebHandler(BaseHTTPRequestHandler):
         if self.path == "/analyzer":
             self._send(200, (PROJECT_DIR / "web" / "index.html").read_bytes(), "text/html; charset=utf-8")
             return
+        if self.path.partition("?")[0] == "/document-preview.html":
+            self._send(200, (WEB_DIR / "document-preview.html").read_bytes(), "text/html; charset=utf-8")
+            return
         media_routes = {
             "/media/project_video.mp4": ("project_video.mp4", "video/mp4"),
             "/media/project_subtitles.srt": ("project_subtitles.srt", "application/x-subrip; charset=utf-8"),
@@ -436,7 +440,10 @@ class ShortsWebHandler(BaseHTTPRequestHandler):
             filename, content_type = proposal_routes[self.path]
             proposal_path = PROJECT_DIR / "docs" / filename
             if proposal_path.is_file():
-                self._send(200, proposal_path.read_bytes(), content_type)
+                if proposal_path.suffix.lower() == ".pdf":
+                    self._send_media_file(proposal_path, content_type)
+                else:
+                    self._send(200, proposal_path.read_bytes(), content_type)
             else:
                 self._send(404, b"Not found", "text/plain; charset=utf-8")
             return
@@ -444,7 +451,10 @@ class ShortsWebHandler(BaseHTTPRequestHandler):
             filename, content_type = slide_routes[self.path]
             slide_path = PROJECT_DIR / "slides" / filename
             if slide_path.is_file():
-                self._send(200, slide_path.read_bytes(), content_type)
+                if slide_path.suffix.lower() == ".pdf":
+                    self._send_media_file(slide_path, content_type)
+                else:
+                    self._send(200, slide_path.read_bytes(), content_type)
             else:
                 self._send(404, b"Not found", "text/plain; charset=utf-8")
             return
@@ -452,7 +462,10 @@ class ShortsWebHandler(BaseHTTPRequestHandler):
             filename, content_type = report_routes[self.path]
             report_path = PROJECT_DIR / "report" / filename
             if report_path.is_file():
-                self._send(200, report_path.read_bytes(), content_type)
+                if report_path.suffix.lower() == ".pdf":
+                    self._send_media_file(report_path, content_type)
+                else:
+                    self._send(200, report_path.read_bytes(), content_type)
             else:
                 self._send(404, b"Not found", "text/plain; charset=utf-8")
             return
@@ -465,7 +478,7 @@ class ShortsWebHandler(BaseHTTPRequestHandler):
             return
         if self.path.startswith("/assets/"):
             asset_root = ASSET_DIR.resolve()
-            asset_path = (asset_root / self.path.removeprefix("/assets/")).resolve()
+            asset_path = (asset_root / unquote(self.path.partition("?")[0].removeprefix("/assets/"))).resolve()
             try:
                 asset_path.relative_to(asset_root)
             except ValueError:
@@ -476,7 +489,10 @@ class ShortsWebHandler(BaseHTTPRequestHandler):
                 return
             content_type = {
                 ".css": "text/css; charset=utf-8",
+                ".js": "text/javascript; charset=utf-8",
                 ".png": "image/png",
+                ".jpg": "image/jpeg",
+                ".jpeg": "image/jpeg",
                 ".svg": "image/svg+xml",
             }.get(asset_path.suffix.lower(), "application/octet-stream")
             self._send(200, asset_path.read_bytes(), content_type)

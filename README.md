@@ -5,15 +5,17 @@
 ## 網站與文件
 
 - `index.htm`：專題介紹、簡報、流程圖、系統操作、書面報告與成果影片分頁。
-- `docs/Proposal.pdf`、`docs/Proposal.docx`：依目前專題內容修訂的提案書草案，尚待學生確認及教師核准。
+- `document-preview.html`：提案、報告與簡報的逐頁網頁預覽；預覽不依賴瀏覽器 PDF 外掛，並保留原始 PDF 下載。
+- `docs/Proposal.pdf`、`docs/Proposal.docx`：學生確認內容的提案定稿。
 - `docs/Team_Roles.md`：公開版分工說明，不含學號。
 - `docs/Team_Roles_Submission.md`：含學生姓名與學號的教師提交版；已加入 `.gitignore`，不可公開上傳。
 - `report/G03_Report.docx`、`report/G03_Report.pdf`：公開報告版本，已移除學號；原始教師提交版另存並排除於公開 repository。
-- `media/`：成果影片、SRT/VTT 字幕、從講稿 PDF 擷取的 TXT 文字稿，以及原始講稿 PDF。MP4 以 Git LFS 儲存。
+- `assets/document-preview/`：由提案、報告及簡報 PDF 產生的逐頁 JPEG 預覽；公開簡報封面已遮除學號。
+- `media/`：成果影片、SRT/VTT 字幕、從講稿 PDF 擷取的 TXT 文字稿，以及原始講稿 PDF。MP4 以 Git LFS 儲存；網站提供可操作的自訂音量控制及 MP4 下載備援。
 - `docs/License_List.md`：專案素材、相依套件及授權狀態。
 - `G03_manifest.csv`：交付檔案與公開狀態清單。
 
-本機 YouTube Data API 快取（`data/hashtag_quality_api_records.csv`、`data/hashtag_quality_snapshot.csv`）含實際 API 記錄，已排除於公開版本；公開示例請由 `repro/generate_demo_data.py` 重新產生。API 金鑰只供本機／部署 secrets 使用，絕不提交。
+本機 YouTube Data API 快取（`data/hashtag_quality_api_records.csv`、`data/hashtag_quality_snapshot.csv`）含實際 API 記錄，已排除於公開版本；公開示例由 `repro/generate_demo_data.py` 寫入獨立的 `data/hashtag_quality_demo_records.csv`，不讀取或覆寫 API 快取。API 金鑰只供本機／部署 secrets 使用，絕不提交。
 
 ## 本機操作
 
@@ -26,7 +28,7 @@ python web_app.py
 
 瀏覽器開啟 `http://127.0.0.1:8000`。公開示範資料是合成資料，不代表真實頻道表現。上傳 CSV 僅供分析流程使用；公開模式不會保存使用者上傳資料。OpenAI 與 YouTube API 金鑰須由使用者自行設定，不能提交至 repository。
 
-系統操作分頁會檢查後端狀態。課程靜態網站只能展示分析器介面預覽，不能執行 Python 分析；需要實際互動時，請啟動本機伺服器或部署 Python 服務。
+系統操作分頁在課程靜態網站中嵌入 Render Python 分析器（`https://g03-shorts-analysis.onrender.com/analyzer`）；若嵌入失敗，可直接用新分頁開啟分析器。Render Free 服務可能休眠，首次喚醒需稍候。Render 尚未部署成功前，線上分析連結不會可用。
 
 成果影片及字幕可在成果影片分頁播放；課程若指定 MP4 另行上傳或教師網站空間，仍須依教師提供的平台／FileZilla 資訊完成該次提交。
 
@@ -34,9 +36,9 @@ python web_app.py
 
 公開 repository：[rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System](https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System)。本機 `origin` 已設定。
 
-截至 2026-12-22，遠端預設分支 `main` 保留 README 初始提交 [`9d9304b`](https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/commit/9d9304b02e857cc58a2014f197b866f1dabc7a61)。G03 成果另固定於 [`g03-submission`](https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/tree/g03-submission) 分支及 [`g03-submission-v3`](https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/tree/g03-submission-v3) tag；不覆蓋 `main`。
+截至 2026-12-23，遠端預設分支 `main` 保留 README 初始提交 [`9d9304b`](https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/commit/9d9304b02e857cc58a2014f197b866f1dabc7a61)。G03 成果另固定於 [`g03-submission`](https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/tree/g03-submission) 分支及 [`g03-submission-v3`](https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/tree/g03-submission-v3) tag；不覆蓋 `main`。本次上傳包是尚未推送的本機 v4 候選版，含逐頁文件預覽、已遮除學號的公開簡報、流程圖路由修正與影片音量控制。舊公開版本中的學號歷史尚未移除，因此此候選版不會自動推送至 GitHub。
 
-暖色系視覺與兩張流程圖由學生與 AI 協作設計。專案目前沒有 `LICENSE`，不宣稱採用開源授權。公開版本已排除 `.env`、原始頻道資料、教師提交版個人資料及 YouTube API 快取。不要以 force push 覆蓋遠端 `main`。
+暖色系視覺與兩張流程圖由學生與 AI 協作設計。專案目前沒有 `LICENSE`，不宣稱採用開源授權。本機上傳包排除 `.env`、原始頻道資料、教師提交版個人資料、YouTube API 快取及大型 MP4；影片仍須依課程規定另行上傳。舊公開版本仍須先處理個人資料歷史記錄，再發布更新。不要以 force push 覆蓋遠端 `main`。
 
 ## 部署
 

@@ -1,6 +1,6 @@
-﻿hashtag,market_search_estimate,market_median_views,hashtag_key,market_data_source,search_date,recorded_date,region_code,search_conditions
-示範互動,6000,3500,示範互動,synthetic demo data; not YouTube API results,unknown_not_provided,2026-12-22,unknown_not_provided,unknown_not_provided
-示範反應,7000,5300,示範反應,synthetic demo data; not YouTube API results,unknown_not_provided,2026-12-22,unknown_not_provided,unknown_not_provided
-示範遊戲,8000,7100,示範遊戲,synthetic demo data; not YouTube API results,unknown_not_provided,2026-12-22,unknown_not_provided,unknown_not_provided
-示範造型,9000,8900,示範造型,synthetic demo data; not YouTube API results,unknown_not_provided,2026-12-22,unknown_not_provided,unknown_not_provided
-示範頻道,10000,10700,示範頻道,synthetic demo data; not YouTube API results,unknown_not_provided,2026-12-22,unknown_not_provided,unknown_not_provided
+﻿hashtag,hashtag_key,market_search_estimate,market_median_views
+示範互動,示範互動,5000,3500
+示範反應,示範反應,6000,5300
+示範遊戲,示範遊戲,7000,7100
+示範造型,示範造型,8000,8900
+示範頻道,示範頻道,9000,10700

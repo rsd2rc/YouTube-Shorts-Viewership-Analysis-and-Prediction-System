@@ -30,6 +30,7 @@ MARKET_SNAPSHOT_PATH = PROJECT_DIR / "data" / "hashtag_market_snapshot.csv"
 HASHTAG_QUALITY_PATH = PROJECT_DIR / "data" / "hashtag_quality_snapshot.csv"
 TOPIC_MARKET_DATA_PATH = PROJECT_DIR / "data" / "topic_market_data.csv"
 HASHTAG_QUALITY_API_RECORD_PATH = PROJECT_DIR / "data" / "hashtag_quality_api_records.csv"
+HASHTAG_QUALITY_DEMO_RECORD_PATH = PROJECT_DIR / "data" / "hashtag_quality_demo_records.csv"
 HASHTAG_UTILITY_MAX_LOG_BONUS = 0.10
 
 # 依現有 27 部歷史標題的分類結果設定大類；新類別不硬塞進已知類別。
@@ -168,7 +169,7 @@ def hashtag_utility_log_bonus(utility_score: float) -> float:
 
 
 def load_hashtag_quality_snapshot() -> dict[str, float]:
-    """讀取已蒐集的 Hashtag API 樣本，取各標籤最新一筆並換算 0–1 品質代理分數。"""
+    """讀取 API 樣本或明確標記的合成示例，換算 0–1 品質代理分數。"""
     records = {}
     if TOPIC_MARKET_DATA_PATH.exists():
         with TOPIC_MARKET_DATA_PATH.open("r", encoding="utf-8-sig", newline="") as file:
@@ -224,6 +225,30 @@ def load_hashtag_quality_snapshot() -> dict[str, float]:
                         "exact_match_rate": row.get("exact_match_rate", ""),
                         "saved_quality_score": min(1.0, max(0.0, direct_score)),
                     }
+    if not records and HASHTAG_QUALITY_DEMO_RECORD_PATH.exists():
+        with HASHTAG_QUALITY_DEMO_RECORD_PATH.open("r", encoding="utf-8-sig", newline="") as file:
+            for row in csv.DictReader(file):
+                if row.get("data_source") != "synthetic demo only":
+                    continue
+                tag = (row.get("hashtag") or "").strip()
+                try:
+                    median = float(row.get("sample_view_median", ""))
+                    sample_n = int(float(row.get("sample_view_count", "0")))
+                    direct_score = float(row.get("quality_score", ""))
+                except (TypeError, ValueError):
+                    continue
+                if not tag or not math.isfinite(median) or median < 0 or not math.isfinite(direct_score):
+                    continue
+                key = normalize_hashtag(tag)
+                records[key] = {
+                    "hashtag": tag,
+                    "search_date": row.get("search_date", ""),
+                    "sample_view_median": median,
+                    "sample_view_count": sample_n,
+                    "exact_match_rate": row.get("exact_match_rate", ""),
+                    "saved_quality_score": min(1.0, max(0.0, direct_score)),
+                    "synthetic_demo": True,
+                }
     if not records:
         pd.DataFrame(columns=[
             "hashtag", "hashtag_key", "search_date", "sample_view_median",
@@ -236,7 +261,10 @@ def load_hashtag_quality_snapshot() -> dict[str, float]:
     for key, row in records.items():
         view_strength = min(1.0, math.log1p(row["sample_view_median"]) / log_view_reference)
         support_strength = min(row["sample_view_count"] / 10.0, 1.0)
-        if "saved_quality_score" in row:
+        if row.get("synthetic_demo"):
+            quality = row["saved_quality_score"]
+            score_method = "synthetic_demo_score_not_youtube_api"
+        elif "saved_quality_score" in row:
             quality = row["saved_quality_score"]
             score_method = "saved_current_api_hashtag_utility_score"
         else:

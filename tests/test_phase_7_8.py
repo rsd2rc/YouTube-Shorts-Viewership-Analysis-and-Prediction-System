@@ -10,6 +10,7 @@ import tempfile
 from threading import Thread
 import unittest
 from urllib.request import Request, urlopen
+from urllib.parse import quote
 from unittest.mock import patch
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
@@ -26,6 +27,28 @@ import web_app
 
 
 class PhaseSevenEightTests(unittest.TestCase):
+    def test_synthetic_hashtag_quality_demo_does_not_use_api_cache_path(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp_path = Path(temp_dir)
+            demo_path = temp_path / "hashtag_quality_demo_records.csv"
+            snapshot_path = temp_path / "hashtag_quality_snapshot.csv"
+            with demo_path.open("w", encoding="utf-8", newline="") as file:
+                file.write(
+                    "hashtag,search_date,sample_view_median,sample_view_count,"
+                    "exact_match_rate,quality_score,data_source\n"
+                    "示範標籤,2026-12-21,3500,8,0.55,0.42,synthetic demo only\n"
+                )
+            with (
+                patch.object(integrated_models, "TOPIC_MARKET_DATA_PATH", temp_path / "missing_market.csv"),
+                patch.object(integrated_models, "HASHTAG_QUALITY_API_RECORD_PATH", temp_path / "missing_api.csv"),
+                patch.object(integrated_models, "HASHTAG_QUALITY_DEMO_RECORD_PATH", demo_path),
+                patch.object(integrated_models, "HASHTAG_QUALITY_PATH", snapshot_path),
+            ):
+                quality = integrated_models.load_hashtag_quality_snapshot()
+            self.assertEqual(quality, {"示範標籤": 0.42})
+            saved = pd.read_csv(snapshot_path, encoding="utf-8-sig")
+            self.assertEqual(saved.iloc[0]["score_method"], "synthetic_demo_score_not_youtube_api")
+
     def test_video_route_supports_byte_ranges_and_subtitle_content_type(self):
         server = web_app.ThreadingHTTPServer(("127.0.0.1", 0), web_app.ShortsWebHandler)
         thread = Thread(target=server.serve_forever)
@@ -47,6 +70,50 @@ class PhaseSevenEightTests(unittest.TestCase):
                 self.assertTrue(subtitles.startswith(b"\xef\xbb\xbfWEBVTT"))
                 self.assertEqual(subtitles.count(b" --> "), 272)
                 self.assertNotIn(b",", b"\n".join(line for line in subtitles.splitlines() if b" --> " in line))
+        finally:
+            server.shutdown()
+            thread.join()
+            server.server_close()
+
+    def test_pdf_routes_support_browser_byte_ranges(self):
+        server = web_app.ThreadingHTTPServer(("127.0.0.1", 0), web_app.ShortsWebHandler)
+        thread = Thread(target=server.serve_forever)
+        thread.start()
+        try:
+            for route in (
+                "/slides/G03_Slides.pdf",
+                "/report/G03_Report.pdf",
+                "/docs/Proposal.pdf",
+            ):
+                request = Request(
+                    f"http://127.0.0.1:{server.server_port}{route}",
+                    headers={"Range": "bytes=0-7"},
+                )
+                with urlopen(request) as response:
+                    self.assertEqual(response.status, 206)
+                    self.assertEqual(response.headers["Content-Range"].split(" ")[0], "bytes")
+                    self.assertTrue(response.read().startswith(b"%PDF-"))
+        finally:
+            server.shutdown()
+            thread.join()
+            server.server_close()
+
+    def test_document_preview_assets_are_served_with_browser_content_types(self):
+        server = web_app.ThreadingHTTPServer(("127.0.0.1", 0), web_app.ShortsWebHandler)
+        thread = Thread(target=server.serve_forever)
+        thread.start()
+        try:
+            expected_types = {
+                "/document-preview.html?doc=slides": "text/html",
+                "/assets/document-preview.js": "text/javascript",
+                "/assets/document-preview/slides/page-01.jpg": "image/jpeg",
+                quote("/assets/diagrams/從資料整理到新影片預測的完整流程圖.png", safe="/"): "image/png",
+            }
+            for route, content_type in expected_types.items():
+                with urlopen(f"http://127.0.0.1:{server.server_port}{route}") as response:
+                    self.assertEqual(response.status, 200)
+                    self.assertIn(content_type, response.headers["Content-Type"])
+                    self.assertGreater(len(response.read()), 0)
         finally:
             server.shutdown()
             thread.join()

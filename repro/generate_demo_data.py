@@ -94,7 +94,10 @@ def main() -> None:
             "market_search_estimate": 5000 + index * 1000,
             "market_median_views": median,
         })
-    for filename, rows in [("hashtag_quality_api_records.csv", quality_rows), ("hashtag_market_snapshot.csv", market_rows)]:
+    for filename, rows in [
+        ("hashtag_quality_demo_records.csv", quality_rows),
+        ("hashtag_market_snapshot.csv", market_rows),
+    ]:
         with (DATA / filename).open("w", encoding="utf-8-sig", newline="") as stream:
             writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
             writer.writeheader()

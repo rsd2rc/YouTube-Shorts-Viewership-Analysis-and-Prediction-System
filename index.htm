@@ -33,9 +33,9 @@
       </div>
 
       <section class="section fade">
-        <div class="section-heading"><span>00 / PROPOSAL</span><h2>程式設計專題提案書</h2><p>提案依目前專題系統與評估結果修訂，教師核准狀態以正式核定文件為準。</p></div>
+        <div class="section-heading"><span>00 / PROPOSAL</span><h2>程式設計專題提案書</h2><p>此版提案內容已由學生確認，作為本專題提案定稿。</p></div>
         <div class="card-grid two">
-          <article class="card"><span class="number">PDF</span><h3>提案書 PDF</h3><p>可在瀏覽器檢視或下載。</p><p><a class="text-link" href="docs/Proposal.pdf" target="_blank" rel="noopener">開啟提案書 PDF →</a></p><p><a class="text-link" href="docs/Proposal.pdf" download>下載提案書 PDF</a></p></article>
+          <article class="card"><span class="number">PDF</span><h3>提案書 PDF</h3><p>可線上逐頁檢視或下載原始 PDF。</p><p><a class="text-link" href="document-preview.html?doc=proposal" target="_blank" rel="noopener">線上閱覽提案書 →</a></p><p><a class="text-link" href="docs/Proposal.pdf" download>下載提案書 PDF</a></p></article>
           <article class="card"><span class="number">DOCX</span><h3>提案書 Word 檔</h3><p>可下載後以 Word 或相容軟體檢視。</p><p><a class="text-link" href="docs/Proposal.docx" download>下載提案書 DOCX →</a></p></article>
         </div>
       </section>
@@ -78,26 +78,26 @@
 
     <section class="page" id="page-demo">
       <div class="section-heading"><span>04 / LIVE DEMO</span><h2>系統操作</h2><p>以下為實際操作介面。公開示範使用合成資料；每次創作者 CSV 上傳僅供當次請求使用，不保存至公開伺服器。</p></div>
-      <div class="callout" id="static-host-note" hidden><b>目前顯示系統操作介面預覽</b><p>這個網站空間沒有執行 Python 後端；表單可供檢視，但分析功能需在 G03 專案目錄執行 <code>python web_app.py</code>，再開啟 <code>http://127.0.0.1:8000</code> 使用。</p></div>
+      <div class="callout" id="static-host-note" hidden><b>分析器使用獨立的 Python 服務</b><p>課程網站提供靜態成果頁；實際分析由 Render Web Service 執行，首次喚醒可能需要等待。若嵌入畫面無法操作，可<a id="hosted-analyzer-link" href="https://g03-shorts-analysis.onrender.com/analyzer" target="_blank" rel="noopener">在新分頁開啟分析器</a>。</p></div>
       <div class="embed-shell"><iframe src="analyzer" title="YouTube Shorts 分析系統操作介面" loading="lazy"></iframe></div>
     </section>
 
     <section class="page" id="page-report">
       <div class="section-heading"><span>05 / WRITTEN REPORT</span><h2>書面報告與重現資料</h2><p>報告包含資料處理、模型設計、評估結果與研究限制。</p></div>
       <div class="card-grid two">
-        <article class="card"><span class="number">PDF / DOCX</span><h3>專案報告檢視與下載</h3><p>PDF 可直接在瀏覽器檢視或下載；DOCX 可下載後以 Word 或相容軟體開啟。</p><p><a class="text-link" href="report/G03_Report.pdf" target="_blank" rel="noopener">開啟 PDF 報告 →</a></p><p><a class="text-link" href="report/G03_Report.pdf" download>下載 PDF 報告</a></p><p><a class="text-link" href="report/G03_Report.docx" download>下載 Word 報告（DOCX）</a></p><p><a class="text-link" href="report/G03_Report.md">檢視 Markdown 版 →</a></p></article>
+        <article class="card"><span class="number">PDF / DOCX</span><h3>專案報告檢視與下載</h3><p>報告可在線上逐頁預覽或下載 PDF；DOCX 可下載後以 Word 或相容軟體開啟。</p><p><a class="text-link" href="document-preview.html?doc=report" target="_blank" rel="noopener">線上閱覽報告 →</a></p><p><a class="text-link" href="report/G03_Report.pdf" download>下載 PDF 報告</a></p><p><a class="text-link" href="report/G03_Report.docx" download>下載 Word 報告（DOCX）</a></p><p><a class="text-link" href="report/G03_Report.md">檢視 Markdown 版 →</a></p></article>
         <article class="card"><span class="number">DATA</span><h3>可重現示例</h3><p>固定種子產生的合成樣本，供重跑程式和測試流程，不含真實頻道原始資料。</p><a class="text-link" href="repro/sample_data.csv">下載合成示例 CSV →</a></article>
       </div>
-      <div class="pdf-preview"><h3>PDF 線上預覽</h3><iframe src="report/G03_Report.pdf#view=FitH" title="YouTube Shorts 專案書面報告 PDF" loading="lazy"></iframe><p><a class="text-link" href="report/G03_Report.pdf" target="_blank" rel="noopener">若預覽未顯示，請在新分頁開啟 PDF →</a></p></div>
+      <div class="pdf-preview"><h3>書面報告線上預覽</h3><iframe src="document-preview.html?doc=report&amp;embed=1" title="YouTube Shorts 專案書面報告逐頁預覽" loading="lazy"></iframe><p><a class="text-link" href="document-preview.html?doc=report" target="_blank" rel="noopener">在新分頁開啟報告預覽 →</a></p></div>
       <div class="callout"><b>研究限制</b><p>正式評估使用 27 部真實歷史影片；原始逐筆資料不放在公開 repository。公開合成資料不能重現正式報告的真實數值。</p></div>
     </section>
 
     <section class="page" id="page-slides">
-      <div class="section-heading"><span>06 / PRESENTATION</span><h2>專題簡報</h2><p>簡報獨立於專題介紹頁，提供 PDF 線上預覽及 PDF、PowerPoint 下載。</p></div>
+      <div class="section-heading"><span>06 / PRESENTATION</span><h2>專題簡報</h2><p>簡報獨立於專題介紹頁，提供逐頁線上預覽及 PDF、PowerPoint 下載。</p></div>
       <div class="card-grid two">
-        <article class="card"><span class="number">PDF / PPTX</span><h3>簡報檔案</h3><p>PDF 適合瀏覽與列印；PPTX 可下載後以 PowerPoint 或相容軟體播放及編輯。</p><p><a class="text-link" href="slides/G03_Slides.pdf" target="_blank" rel="noopener">開啟簡報 PDF →</a></p><p><a class="text-link" href="slides/G03_Slides.pdf" download>下載簡報 PDF</a></p><p><a class="text-link" href="slides/G03_Slides.pptx" download>下載 PowerPoint（PPTX）</a></p></article>
+        <article class="card"><span class="number">PDF / PPTX</span><h3>簡報檔案</h3><p>簡報可在線上逐頁預覽或下載 PDF；PPTX 可下載後以 PowerPoint 或相容軟體播放及編輯。</p><p><a class="text-link" href="document-preview.html?doc=slides" target="_blank" rel="noopener">線上閱覽簡報 →</a></p><p><a class="text-link" href="slides/G03_Slides.pdf" download>下載簡報 PDF</a></p><p><a class="text-link" href="slides/G03_Slides.pptx" download>下載 PowerPoint（PPTX）</a></p></article>
       </div>
-      <div class="pdf-preview"><h3>簡報 PDF 線上預覽</h3><iframe src="slides/G03_Slides.pdf#view=FitH" title="YouTube Shorts 觀看分析與預測系統簡報 PDF" loading="lazy"></iframe><p><a class="text-link" href="slides/G03_Slides.pdf" target="_blank" rel="noopener">若預覽未顯示，請在新分頁開啟 PDF →</a></p></div>
+      <div class="pdf-preview"><h3>簡報線上預覽</h3><iframe src="document-preview.html?doc=slides&amp;embed=1" title="YouTube Shorts 觀看分析與預測系統簡報逐頁預覽" loading="lazy"></iframe><p><a class="text-link" href="document-preview.html?doc=slides" target="_blank" rel="noopener">在新分頁開啟簡報預覽 →</a></p></div>
     </section>
 
     <section class="page" id="page-workflow">
@@ -116,7 +116,14 @@
           <track kind="subtitles" src="media/project_subtitles.vtt" srclang="zh-Hant" label="繁體中文" default>
           您的瀏覽器不支援 HTML5 影片，請下載 MP4 檔案觀看。
         </video>
-        <p><a class="text-link" data-video-download href="media/project_video.mp4" download>下載成果影片 MP4</a></p>
+        <div class="media-volume-control" role="group" aria-label="影片音量控制">
+          <label for="video-volume">影片音量</label>
+          <input id="video-volume" type="range" min="0" max="1" step="0.05" value="1">
+          <output id="video-volume-value" for="video-volume">100%</output>
+          <button id="video-mute-toggle" type="button" aria-pressed="false">靜音影片</button>
+        </div>
+        <p class="media-audio-note">影片含 AAC 音軌。若嵌入播放仍無聲，請下載 MP4 後以本機播放器播放，並確認裝置未靜音。</p>
+        <p><a class="text-link video-download-link" data-video-download href="media/project_video.mp4" download>下載成果影片 MP4（含原始音軌）</a></p>
         <div class="card-grid three">
           <article class="card"><h3>字幕</h3><p><a class="text-link" href="media/project_subtitles.srt" download>下載 SRT 字幕</a></p><p><a class="text-link" href="media/project_subtitles.vtt">檢視網頁字幕 VTT</a></p></article>
           <article class="card"><h3>文字稿</h3><p><a class="text-link" href="media/project_transcript.txt" download>下載文字稿 TXT</a></p></article>
