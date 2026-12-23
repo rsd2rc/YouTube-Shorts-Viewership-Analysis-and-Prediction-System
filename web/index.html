@@ -18,7 +18,7 @@
   <main class="shell">
     <header class="hero">
       <div><div class="eyebrow">Creator research prototype</div><h1>Shorts 觀看分析工作台</h1><p>輸入影片想法，檢視主題判斷、標題與 Hashtag 方案，以及原模型和整合模型的預測區間。</p></div>
-      <div class="stamp">本機研究版 · 27 筆歷史樣本</div>
+      <div class="stamp">Shorts 分析服務 · 27 筆示範樣本</div>
     </header>
     <div class="layout">
       <section class="panel form-panel">
@@ -35,9 +35,9 @@
           <div class="field"><label for="hashtags">目前 Hashtag</label><input id="hashtags" name="hashtags" placeholder="例子：#你喜歡的主播 #圈內的專有名詞"></div>
           <div class="two"><div class="field"><label for="duration">影片長度（秒）</label><input id="duration" name="duration_sec" type="number" min="1" max="180" value="30" required></div><div class="field"><label for="date">預計發布日期</label><input id="date" name="upload_date" type="date" required></div></div>
           <div class="field"><label for="confirmed-topic">你想比較的主題（可留空）</label><input id="confirmed-topic" name="confirmed_topic" placeholder="留空會沿用 AI／本機判斷"></div>
-          <label class="check"><input type="checkbox" name="with_market"><span>另外搜尋 YouTube 市場資料<br><small>會使用 YouTube Data API 額度；不勾選時仍會完成本地模型分析。</small></span></label>
+          <label class="check"><input type="checkbox" name="with_market"><span>另外搜尋 YouTube 市場資料<br><small>會使用 YouTube Data API 額度；未設定服務金鑰或查詢失敗時，可取消勾選繼續模型分析。</small></span></label>
           <button class="button" id="submit" type="submit">分析並比較方案</button><div id="busy" class="busy hidden">正在分析資料並計算模型區間…</div>
-          <p class="form-note">資料會送到本機 Python 服務。若設定 OpenAI 金鑰，主題分析會呼叫 OpenAI；否則使用本機規則草稿。</p>
+          <p class="form-note">表單與上傳 CSV 會送至 Python 分析服務處理。公開模式不保存輸入、CSV 或分析結果；目前未設定 OpenAI／YouTube API，主題分析使用服務端規則草稿。</p>
         </form>
       </section>
       <section class="results" id="results"><div class="panel empty" id="empty">分析結果會顯示在這裡。可先輸入一個標題和內容簡述測試。</div><div id="error" class="error hidden"></div><div id="content" class="hidden"></div></section>
@@ -52,7 +52,7 @@ fetch('/api/databases').then(response=>response.json()).then(items=>{if(items.le
 const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const fmt=n=>typeof n==='number'&&Number.isFinite(n)?Math.round(n).toLocaleString('zh-TW'):'—';
 function range(obj,target){const x=obj?.predictions?.['Integrated Model 4']?.[target];return x?`${fmt(x.q40_views)} – ${fmt(x.q60_views)}`:'無法估計'}
-function qualityRange(obj,target,marketError){const x=obj?.predictions?.['Integrated Model 6']?.[target];if(x&&x.q40_views!==undefined)return `${fmt(x.q40_views)} – ${fmt(x.q60_views)}`;if(marketError)return 'YouTube 市場搜尋未完成；請確認 G03/.env 中的 YOUTUBE_API_KEY';if(x?.status==='unavailable_no_matching_api_tag_quality')return '目前沒有匹配的 Hashtag API 品質資料';if(x?.status==='unavailable_insufficient_training_api_quality')return '此資料庫尚無足夠 API 品質訓練資料';return '無法估計'}
+function qualityRange(obj,target,marketError){const x=obj?.predictions?.['Integrated Model 6']?.[target];if(x&&x.q40_views!==undefined)return `${fmt(x.q40_views)} – ${fmt(x.q60_views)}`;if(marketError)return 'YouTube 市場搜尋未完成；可取消市場搜尋並繼續模型分析';if(x?.status==='unavailable_no_matching_api_tag_quality')return '目前沒有匹配的 Hashtag API 品質資料';if(x?.status==='unavailable_insufficient_training_api_quality')return '此資料庫尚無足夠 API 品質訓練資料';return '無法估計'}
 function hasCompleteDelta(delta){return ['log_views_7d','log_views_30d'].every(target=>Number.isFinite(delta?.[target]?.q40_views)&&Number.isFinite(delta?.[target]?.q60_views))}
 function render(data){const a=data.analysis;let html=`<section class="panel result-panel"><div class="result-head"><div><h2>主題分析</h2><div class="copy">${esc(a.rationale)}</div></div><span class="pill ${a.analysis_method==='local_rule_fallback'?'warn':''}">${a.analysis_method==='local_rule_fallback'?'本機規則草稿':'AI 分析'}</span></div><div class="kv"><strong>主要主題</strong><span>${esc(a.main_topic)}</span><strong>模型主題類別</strong><span>${esc(a.main_category)}</span><strong>信心程度</strong><span>${Math.round((a.confidence||0)*100)}%</span><strong>可見線索</strong><span>${esc((a.topic_evidence||[]).join('、')||'未提供直接線索')}</span><strong>搜尋關鍵字</strong><span>${esc((a.search_keywords||[]).join('、'))}</span></div>${data.analysis_error?`<p class="copy">OpenAI 未使用：${esc(data.analysis_error)}</p>`:''}</section>`;
 html+=`<section class="panel result-panel"><div class="result-head"><h2>標題與 Hashtag 方案</h2><span class="pill">模型 4 · 主題＋Hashtag 數量</span></div><p class="copy">區間為 7 日／30 日觀看估計，並保留原始方案作比較。</p><div class="cards" style="margin-top:14px">`;

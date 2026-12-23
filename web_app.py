@@ -224,7 +224,12 @@ def analyze_submission(payload: dict) -> dict:
             known_categories=list(dict.fromkeys(custom_categories)),
         )
     except (shorts_assistant.OpenAIKeyMissing, shorts_assistant.OpenAIRequestFailed) as exc:
-        analysis_error = str(exc)
+        if PUBLIC_MODE and isinstance(exc, shorts_assistant.OpenAIKeyMissing):
+            analysis_error = "此公開服務未設定 OpenAI API 金鑰，已改用本機規則草稿。"
+        elif PUBLIC_MODE:
+            analysis_error = "OpenAI 分析目前不可用，已改用本機規則草稿。"
+        else:
+            analysis_error = str(exc)
         analysis = shorts_assistant.build_local_fallback_analysis(title, description, hashtags)
     analysis.setdefault("analysis_method", "openai_responses_api")
 
@@ -248,7 +253,10 @@ def analyze_submission(payload: dict) -> dict:
                 persist_results=not PUBLIC_MODE,
             )
         except RuntimeError as exc:
-            market_error = str(exc)
+            if PUBLIC_MODE:
+                market_error = "公開服務的 YouTube 市場搜尋未完成；可關閉市場搜尋，繼續本機模型分析。"
+            else:
+                market_error = str(exc)
 
     base_predictions = predict_new_video(duration, weekday)["predictions"]
     if creator_data is None:

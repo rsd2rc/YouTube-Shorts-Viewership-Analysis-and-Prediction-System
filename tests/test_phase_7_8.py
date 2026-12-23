@@ -222,19 +222,33 @@ class PhaseSevenEightTests(unittest.TestCase):
             "hashtags": "#DemoCreator",
             "duration_sec": 30,
             "upload_date": "2026-12-25",
-            "with_market": False,
+            "with_market": True,
         }
         with tempfile.TemporaryDirectory() as temporary_dir:
             with patch.object(web_app, "OUTPUT_DIR", Path(temporary_dir)):
-                with patch.object(
-                    web_app.shorts_assistant,
-                    "ask_openai_for_analysis",
-                    side_effect=web_app.shorts_assistant.OpenAIKeyMissing("test no key"),
-                ):
-                    with patch.object(web_app, "_get_model_context", return_value=(pd.DataFrame(), metrics, FakePredictor())):
-                        result = web_app.analyze_submission(payload)
+                with patch.object(web_app, "PUBLIC_MODE", True):
+                    with patch.object(
+                        web_app.shorts_assistant,
+                        "ask_openai_for_analysis",
+                        side_effect=web_app.shorts_assistant.OpenAIKeyMissing("test no key"),
+                    ):
+                        with patch.object(web_app, "_get_model_context", return_value=(pd.DataFrame(), metrics, FakePredictor())):
+                            with patch.object(
+                                web_app.shorts_assistant,
+                                "_market_scenarios",
+                                side_effect=RuntimeError("test missing API key at /private/path"),
+                            ):
+                                result = web_app.analyze_submission(payload)
         self.assertEqual(result["input"]["hashtags"], ["DemoCreator"])
         self.assertEqual(result["market_summaries"], [])
+        self.assertEqual(
+            result["analysis_error"],
+            "此公開服務未設定 OpenAI API 金鑰，已改用本機規則草稿。",
+        )
+        self.assertEqual(
+            result["market_error"],
+            "公開服務的 YouTube 市場搜尋未完成；可關閉市場搜尋，繼續本機模型分析。",
+        )
         self.assertGreaterEqual(len(result["suggestion_comparisons"]), 4)
         for row in result["suggestion_comparisons"]:
             if row["plan_type"] == "hashtag":
