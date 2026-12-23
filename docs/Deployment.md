@@ -1,12 +1,14 @@
 # 公開部署說明
 
-目前選用 Render Blueprint（`render.yaml`）作為低成本展示部署方案。Render Web Service 要監聽 `0.0.0.0` 與平台注入的 `PORT`；Blueprint 已設定 host 與 `/healthz` 健康檢查。
+目前使用 Render Blueprint（`render.yaml`）部署互動分析器。公開服務已上線並驗收：
 
-Render Free Web Service 閒置 15 分鐘後會休眠，首次重新喚醒可能約需一分鐘；免費服務沒有持久磁碟，重啟／休眠時伺服器本機寫入資料會遺失。公開模式因此不保存使用者上傳 CSV、標題或分析 JSON。公開資料庫使用合成示例。
+- 首頁：<https://g03-shorts-analysis.onrender.com>
+- 分析器：<https://g03-shorts-analysis.onrender.com/analyzer>
+- 健康檢查：<https://g03-shorts-analysis.onrender.com/healthz>
+- Render 部署版本：`ad9bf83`（`g03-submission` 分支）
 
-GitHub 公開 repository 的 `g03-submission` 分支包含 G03 原始程式。Render Blueprint 服務名稱為 `g03-shorts-analysis`，分支固定為 `g03-submission`；預期服務網址為 `https://g03-shorts-analysis.onrender.com`，分析器路徑為 `/analyzer`。課程靜態網站的系統操作分頁嵌入此分析器；本機預覽則由 `web_app.py` 自行提供頁面和 API。部署時登入 Render Dashboard，選擇 **New + → Blueprint**（不是 Static Site），連接 repository 並選擇 `g03-submission` 分支，檢視 `render.yaml` 後按 **Apply**。Render 依 Blueprint 安裝 `requirements.txt`、執行 `python web_app.py`，並以 `/healthz` 驗證服務。部署後確認網址與分析器可用，再更新本文件及課程網站驗收紀錄。不要在 repository 或 `render.yaml` 放 API 金鑰。雲端 OpenAI／YouTube API 金鑰如需啟用，只能在 Render Dashboard 的環境變數／secret 設定，並先評估用量成本；目前 Blueprint 不設定任何 API 金鑰。
+公開模式使用合成示例資料；使用者上傳 CSV 僅在單次請求期間處理，不保存 CSV、標題或分析結果。Render Free 閒置後會休眠，喚醒時可能延遲約 50 秒或更久，且沒有持久磁碟。此服務目前沒有設定 OpenAI 或 YouTube API 金鑰：主題／文案使用本機規則草稿，YouTube 市場搜尋不可用；關閉市場搜尋仍可完成模型分析。不要把 API 金鑰加入 repository 或 `render.yaml`；若日後需要 API，只能在 Render Dashboard 的環境變數／secret 設定，並先評估用量成本。
 
-Render 官方文件：
-- Web Service port binding：<https://render.com/docs/web-services>
-- Free instance 限制：<https://render.com/docs/free>
-- Blueprint 規格：<https://render.com/docs/blueprint-spec>
+課程靜態網站的系統操作分頁已設計為嵌入分析器。若目前教師網站仍是先前上傳版本，需由組長以課程指定方式覆蓋 `index.htm` 與 `assets/site.js`；在完成前可直接分享 Render 分析器網址。Render Blueprint 設定 Web Service 綁定 `0.0.0.0` 和平台注入的 `PORT`，並以 `/healthz` 健康檢查。此 repository 使用公開來源，若 Render 沒有自動部署，需在 Dashboard 手動選擇 **Manual Deploy → Deploy latest commit**。
+
+Render 官方文件：<https://render.com/docs/web-services>、<https://render.com/docs/free>、<https://render.com/docs/blueprint-spec>。

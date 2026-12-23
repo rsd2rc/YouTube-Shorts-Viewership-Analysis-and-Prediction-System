@@ -79,6 +79,6 @@ G03/.env,API 金鑰與本機環境設定,local-only,Restricted,not-in-repository
 Private original channel rows,27 筆真實影片逐筆資料（未公開）,local-source,Restricted,not-in-repository
 GitHub repository URL,已確認 Public 並設定本機 origin,configured-2026-12-22,Public,https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System
 GitHub main initial commit,遠端僅有 README 初始提交；不代表 G03 成果版本,initial-2026-12-22,Public,https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/commit/9d9304b02e857cc58a2014f197b866f1dabc7a61
-G03 source commit/tag,發布後固定於 g03-submission-v4；舊 tag 歷史維持不變,release-candidate-v4,Public,https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/tree/g03-submission-v4
-Render public URL,Python 分析服務（部署驗收後更新）,pending,Pending,https://g03-shorts-analysis.onrender.com
-Course static deployment,學生已上傳靜態成果頁；需換上本版以連接 Render 分析器,needs-analyzer-link-update,Pending,/StatSoft115/03/
+G03 source commit/tag,公開程式固定於 g03-submission-v4；Render 執行版本 ad9bf83,release-v4-2026-12-23,Public,https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/tree/g03-submission-v4
+Render public URL,已驗收的 Python 分析服務；免費方案可能休眠且目前未設定外部 API 金鑰,live-ad9bf83-2026-12-23,Public,https://g03-shorts-analysis.onrender.com/analyzer
+Course static deployment,先前版本已上傳；需覆蓋 index.htm 與 assets/site.js 才會連接 Render,needs-static-file-update,Pending,/StatSoft115/03/

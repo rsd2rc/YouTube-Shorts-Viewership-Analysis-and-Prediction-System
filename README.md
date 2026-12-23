@@ -28,7 +28,7 @@ python web_app.py
 
 瀏覽器開啟 `http://127.0.0.1:8000`。公開示範資料是合成資料，不代表真實頻道表現。上傳 CSV 僅供分析流程使用；公開模式不會保存使用者上傳資料。OpenAI 與 YouTube API 金鑰須由使用者自行設定，不能提交至 repository。
 
-系統操作分頁在課程靜態網站中嵌入 Render Python 分析器（`https://g03-shorts-analysis.onrender.com/analyzer`）；若嵌入失敗，可直接用新分頁開啟分析器。Render Free 服務可能休眠，首次喚醒需稍候。Render 尚未部署成功前，線上分析連結不會可用。
+公開互動分析器已部署於 Render：<https://g03-shorts-analysis.onrender.com/analyzer>。也可開啟服務首頁 <https://g03-shorts-analysis.onrender.com>，再進入「系統操作」。Render Free 服務閒置後可能休眠，首次喚醒需稍候；公開服務使用合成示例資料，不保存上傳 CSV 或分析內容，且目前未設定 OpenAI／YouTube API 金鑰，因此 AI 分析採本機規則草稿、YouTube 市場搜尋不可用。若要讓課程靜態網站的分頁嵌入此服務，需將本版 `index.htm` 與 `assets/site.js` 上傳覆蓋原檔；更新前可直接分享上方 Render 分析器網址。
 
 成果影片及字幕可在成果影片分頁播放；課程若指定 MP4 另行上傳或教師網站空間，仍須依教師提供的平台／FileZilla 資訊完成該次提交。
 
@@ -36,13 +36,13 @@ python web_app.py
 
 公開 repository：[rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System](https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System)。本機 `origin` 已設定。
 
-截至 2026-12-23，遠端預設分支 `main` 保留 README 初始提交 [`9d9304b`](https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/commit/9d9304b02e857cc58a2014f197b866f1dabc7a61)。G03 成果另固定於 [`g03-submission`](https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/tree/g03-submission) 分支及 [`g03-submission-v3`](https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/tree/g03-submission-v3) tag；不覆蓋 `main`。本次上傳包是尚未推送的本機 v4 候選版，含逐頁文件預覽、已遮除學號的公開簡報、流程圖路由修正與影片音量控制。舊公開版本中的學號歷史尚未移除，因此此候選版不會自動推送至 GitHub。
+截至 2026-12-23，遠端預設分支 `main` 保留 README 初始提交 [`9d9304b`](https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/commit/9d9304b02e857cc58a2014f197b866f1dabc7a61)。G03 成果固定於 [`g03-submission`](https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/tree/g03-submission) 分支與 [`g03-submission-v4`](https://github.com/rsd2rc/YouTube-Shorts-Viewership-Analysis-and-Prediction-System/tree/g03-submission-v4) tag；Render 執行版本為 `ad9bf83`。不覆蓋 `main`，既有公開 tag 歷史維持不變。
 
 暖色系視覺與兩張流程圖由學生與 AI 協作設計。專案目前沒有 `LICENSE`，不宣稱採用開源授權。本機上傳包排除 `.env`、原始頻道資料、教師提交版個人資料、YouTube API 快取及大型 MP4；影片仍須依課程規定另行上傳。舊公開版本仍須先處理個人資料歷史記錄，再發布更新。不要以 force push 覆蓋遠端 `main`。
 
 ## 部署
 
-`render.yaml` 是 Render Blueprint 設定。GitHub repository 已建立並更新至 `g03-submission`；若要公開互動式後端，請將現有 repository 連接至 Render 建立 Web Service。Render Free 服務可能在閒置後休眠，且免費檔案系統不保證持久保存；請參閱 `docs/Deployment.md`。
+`render.yaml` 是 Render Blueprint 設定。互動式後端已部署並驗收，網址、限制及課程靜態頁更新方式請參閱 `docs/Deployment.md`。Render Free 服務可能在閒置後休眠，且免費檔案系統不保證持久保存。
 
 ## 重現與資料
 
